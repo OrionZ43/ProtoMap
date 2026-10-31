@@ -606,11 +606,14 @@
 		bottom: 20px;
 		right: -10px;
 		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
 		gap: 2px;
-		padding: 4px 8px;
+		max-width: 15rem;
+		padding: 5px 8px;
 		background: rgba(10, 12, 18, 0.97);
 		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-radius: 24px;
+		border-radius: 16px;
 		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
 		z-index: 20;
 		animation: pop-in 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
