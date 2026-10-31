@@ -185,6 +185,20 @@
 		atBottom = gap < 140;
 	}
 
+	/** Переход к оригиналу цитаты: подсветить сообщение, если оно в загруженном окне.
+	    querySelector/scrollIntoView по дочернему узлу — это чтение, не запись в
+	    bind:this переменную, поэтому ловушки $.mutate из scroll.ts здесь нет. */
+	function scrollToMessage(messageId: string) {
+		if (!messageId || !messagesWindow) return;
+		const el = messagesWindow.querySelector<HTMLElement>(
+			`[data-msg-id="${CSS.escape(messageId)}"]`
+		);
+		if (!el) return; // оригинал вне загруженных 50 сообщений — тихо выходим
+		el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		el.classList.add('msg-flash');
+		setTimeout(() => el.classList.remove('msg-flash'), 1300);
+	}
+
 	// ⚠️ Скроллим ТОЛЬКО через scrollToBottom(). Прямая запись
 	// `messagesWindow.scrollTop = ...` здесь вешала весь сайт: см. подробности
 	// в $lib/utils/scroll.ts — коротко, `bind:this` это `mutable_source`, запись
@@ -611,6 +625,7 @@
 						showAvatar={!isFav}
 						scrollRoot={messagesWindow}
 						onReact={toggleReaction}
+						onQuoteClick={scrollToMessage}
 					/>
 				{/each}
 			</div>
@@ -940,6 +955,27 @@
 		border: 1px solid rgba(255, 255, 255, 0.06);
 		padding: 0.2rem 0.65rem;
 		border-radius: 10px;
+	}
+
+	/* Подсветка сообщения, к которому перешли по клику на цитату.
+	   :global — класс вешается на .row внутри MessageBubble (чужой scope). */
+	:global(.msg-flash) {
+		animation: msgFlash 1.3s ease;
+		border-radius: 12px;
+	}
+	@keyframes msgFlash {
+		0%,
+		100% {
+			background: transparent;
+		}
+		25% {
+			background: rgb(var(--cyber-yellow-rgb) / 0.14);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(.msg-flash) {
+			animation: none;
+		}
 	}
 
 	.empty-thread {

@@ -57,8 +57,9 @@
         sticker_pack_id: string | null;
         sticker_id: string | null;
         reactions: Record<string, string>;
-        replyTo: { author_username: string; text: string } | null;
+        replyTo: { author_username: string; text: string; message_id?: string } | null;
         read_by?: Record<string, any>;
+        edited_at?: Date | null;
     };
 
     // ── Состояние ──────────────────────────────────────────────────────────
@@ -204,6 +205,7 @@
                     reactions:       isPlainMap(data.reactions) ? data.reactions : {},
                     replyTo:         data.replyTo ?? null,
                     read_by:         isPlainMap(data.read_by) ? data.read_by : {},
+                    edited_at:       toJsDate(data.edited_at),
                 };
             }).reverse();
 
@@ -403,6 +405,18 @@
         }
     }
 
+    /** Переход к оригиналу цитаты внутри виджета (если он в загруженном окне). */
+    function scrollToMessage(messageId: string) {
+        if (!messageId || !messagesWindow) return;
+        const el = messagesWindow.querySelector<HTMLElement>(
+            `[data-msg-id="${CSS.escape(messageId)}"]`
+        );
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('msg-flash');
+        setTimeout(() => el.classList.remove('msg-flash'), 1300);
+    }
+
     async function markRead(chatId: string) {
         const uid = $userStore.user?.uid;
         if (!uid) return;
@@ -497,6 +511,7 @@
                     scrollRoot={messagesWindow}
                     compact
                     onReact={toggleReaction}
+                    onQuoteClick={scrollToMessage}
                 />
             {/each}
         {/if}
@@ -557,6 +572,10 @@
 
     /* ── Лента ──────────────────────────────────────────────────────── */
     .messages-window { flex: 1; overflow-y: auto; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+    /* Подсветка оригинала при переходе по цитате (.row внутри MessageBubble). */
+    :global(.msg-flash) { animation: msgFlash 1.3s ease; border-radius: 12px; }
+    @keyframes msgFlash { 0%, 100% { background: transparent; } 25% { background: rgb(var(--cyber-yellow-rgb) / 0.14); } }
+    @media (prefers-reduced-motion: reduce) { :global(.msg-flash) { animation: none; } }
     .day-sep { display: flex; align-items: center; justify-content: center; margin: 0.75rem 0 0.5rem; }
     .day-sep span { font-family: var(--font-display); font-size: 0.62rem; color: #475569; background: rgba(15,20,30,0.8); border: 1px solid rgba(255,255,255,0.06); padding: 0.2rem 0.65rem; border-radius: 10px; letter-spacing: 0.08em; }
 

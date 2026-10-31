@@ -37,6 +37,8 @@
 	export let compact: boolean = false;
 	/** Реакция поставлена/снята. Запись в Firestore — забота потребителя. */
 	export let onReact: (msg: DMMessage, emoji: string) => void = () => {};
+	/** Клик по цитате — перейти к оригиналу, если он загружен. По умолчанию ничего. */
+	export let onQuoteClick: (messageId: string) => void = () => {};
 
 	let hovered = false;
 	let panelOpen = false;
@@ -50,6 +52,11 @@
 
 	function sticker(packId: string | null | undefined, filename: string | number): string {
 		return getStickerUrl(packs, packId, filename);
+	}
+
+	/** Текст цитаты в одну строку: без переводов строк, обрезку делает CSS. */
+	function quotePreview(s: string | null | undefined): string {
+		return (s ?? '').replace(/\s+/g, ' ').trim();
 	}
 
 	function togglePanel(e: MouseEvent) {
@@ -99,6 +106,7 @@
 	class="row"
 	class:own={isOwn}
 	class:compact
+	data-msg-id={msg.id}
 	on:mouseenter={() => (hovered = true)}
 	on:mouseleave={() => (hovered = false)}
 >
@@ -116,6 +124,25 @@
 			class:media={T === 'IMAGE'}
 			class:voice={T === 'VOICE'}
 		>
+			{#if !msg.is_deleted && msg.replyTo}
+				{@const q = quotePreview(msg.replyTo.text)}
+				{#if msg.replyTo.message_id}
+					<button
+						class="quote"
+						on:click|stopPropagation={() => onQuoteClick(msg.replyTo?.message_id ?? '')}
+						title="{$t('chat.reply_to')} {msg.replyTo.author_username}"
+					>
+						<span class="quote-author">{msg.replyTo.author_username}</span>
+						<span class="quote-text">{q || '…'}</span>
+					</button>
+				{:else}
+					<div class="quote quote-static">
+						<span class="quote-author">{msg.replyTo.author_username}</span>
+						<span class="quote-text">{q || '…'}</span>
+					</div>
+				{/if}
+			{/if}
+
 			{#if msg.is_deleted}
 				<span class="deleted">{$t('chat.msg_deleted')}</span>
 			{:else if T === 'STICKER' && msg.sticker_pack_id && msg.sticker_id}
@@ -163,11 +190,15 @@
 					{/if}
 				</div>
 			{:else}
-				<p class="text">{@html renderMessageHtml(msg.text)}</p>
+				<!-- prettier-ignore -->
+				<p class="text" class:has-edited={msg.edited_at && !msg.is_deleted}>{@html renderMessageHtml(msg.text)}</p>
 			{/if}
 
 			{#if T !== 'STICKER'}
 				<span class="time">
+					{#if msg.edited_at && !msg.is_deleted && T === 'TEXT'}
+						<span class="edited-mark">{$t('chat.edited')}</span>
+					{/if}
 					{fmtTime(msg.createdAt)}
 					{#if isOwn}
 						<span class="ticks" class:read={readByPartner}>{readByPartner ? '✓✓' : '✓'}</span>
@@ -375,6 +406,53 @@
 		font-style: italic;
 	}
 
+	/* ── Цитата (ответ на сообщение) ─────────────────────────────────────── */
+	.quote {
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		text-align: left;
+		padding: 2px 7px;
+		margin-bottom: 5px;
+		border-left: 2px solid rgba(148, 163, 184, 0.45);
+		background: rgba(255, 255, 255, 0.045);
+		border-radius: 4px;
+		overflow: hidden;
+	}
+	.bubble.own .quote {
+		border-left-color: rgb(var(--cyber-yellow-rgb) / 0.55);
+	}
+	button.quote {
+		cursor: pointer;
+		transition: background 0.15s;
+	}
+	button.quote:hover {
+		background: rgba(255, 255, 255, 0.09);
+	}
+	.quote-author {
+		display: block;
+		font-size: 0.66rem;
+		font-weight: 600;
+		color: #cbd5e1;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.quote-text {
+		display: block;
+		font-size: 0.72rem;
+		color: #8a94a6;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.edited-mark {
+		font-size: 0.6rem;
+		font-style: italic;
+		color: #64748b;
+	}
+
 	.time {
 		position: absolute;
 		bottom: 0.3rem;
@@ -400,6 +478,13 @@
 	.bubble.own .text::after {
 		/* у своих сообщений добавляются галочки прочтения */
 		width: 3.5rem;
+	}
+	/* «изменено» перед временем шире — резервируем больше места на последней строке */
+	.text.has-edited::after {
+		width: 5.8rem;
+	}
+	.bubble.own .text.has-edited::after {
+		width: 6.8rem;
 	}
 	.ticks {
 		font-size: 0.55rem;

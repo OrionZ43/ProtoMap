@@ -39,8 +39,10 @@ export type DMMessage = {
 	sticker_pack_id: string | null;
 	sticker_id: string | null;
 	reactions: Record<string, string>;
-	replyTo: { author_username: string; text: string } | null;
+	replyTo: { author_username: string; text: string; message_id?: string } | null;
 	read_by?: Record<string, boolean>;
+	/** Выставляется при правке текста (личка пишет text + edited_at). */
+	edited_at?: Date | null;
 };
 
 /** true только для «обычного» словаря — не массив, не null, не примитив. */
@@ -160,7 +162,8 @@ export function openChat(dmChat: DMChat, myUid: string) {
 						// ломали Object.keys() при рендере.
 						reactions: isPlainMap(data.reactions) ? data.reactions : {},
 						replyTo: data.replyTo ?? null,
-						read_by: isPlainMap(data.read_by) ? data.read_by : {}
+						read_by: isPlainMap(data.read_by) ? data.read_by : {},
+						edited_at: toJsDate(data.edited_at)
 					};
 				})
 				.reverse();

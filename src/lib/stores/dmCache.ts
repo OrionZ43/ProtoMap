@@ -17,7 +17,8 @@ type CachedMsg = {
     sticker_pack_id: string | null;
     sticker_id: string | null;
     reactions: Record<string, string>;
-    replyTo: { author_username: string; text: string } | null;
+    replyTo: { author_username: string; text: string; message_id?: string } | null;
+    edited_at?: Date | null;
 };
 
 // chatId → массив сообщений
