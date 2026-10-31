@@ -195,8 +195,22 @@ export async function purgeAccount(uid: string, opts: { dryRun: boolean }): Prom
             continue;
         }
 
-        const mine = await chat.ref.collection("messages").where("author_uid", "==", uid).get();
-        await scrubMessages(mine.docs, w, media, count, "личка: сообщений обезличено");
+        // Одной выборкой: свои сообщения обезличиваем, в чужих — копию ника в
+        // цитате на удаляемого (replyTo.author_username) меняем на DELETED.
+        // Точно по replyTo.message_id (старые цитаты без него не ловим).
+        const all = await chat.ref.collection("messages").get();
+        const mine = all.docs.filter((m) => m.get("author_uid") === uid);
+        await scrubMessages(mine, w, media, count, "личка: сообщений обезличено");
+
+        const mineIds = new Set(mine.map((m) => m.id));
+        for (const m of all.docs) {
+            const rt = m.get("replyTo");
+            if (m.get("author_uid") !== uid && rt && mineIds.has(rt.message_id)) {
+                await w.update(m.ref, { "replyTo.author_username": DELETED });
+                count("личка: имя в ответах обезличено");
+            }
+        }
+
         await w.update(chat.ref, {
             [`participants.${uid}`]: { username: DELETED, avatarUrl: null, frameId: null },
             [`unreadCount.${uid}`]: FieldValue.delete(),
