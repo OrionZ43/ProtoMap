@@ -28,6 +28,7 @@ export { onChannelCommentWritten, onChannelPostCreated, onChannelPostDeleted, on
 export { onChannelCommentReplyCreated, onChannelPostNotify, sendAnnouncement } from './notifications';
 export { createGroupInvite, joinGroupByInvite, onGroupDeleted } from './groups';
 export { onDmMessageSoftDeleted, onGroupMessageSoftDeleted } from './chatCleanup';
+export { forwardMessage } from './forward';
 export {
     activityOnUserWrite, activityOnAdminWrite, activityOnProfileComment, activityOnChatMessage,
     activityOnChannelWrite, activityOnChannelPost, activityOnChannelComment, activityOnReport,
