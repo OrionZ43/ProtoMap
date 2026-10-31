@@ -199,6 +199,45 @@
 		setTimeout(() => el.classList.remove('msg-flash'), 1300);
 	}
 
+	// ── Поиск по открытому чату (клиентский, по загруженным сообщениям) ──────
+	// Префикс msgSearch*, чтобы не путать с searchQuery сайдбара (список диалогов).
+	let msgSearchOpen = false;
+	let msgSearchQuery = '';
+	let msgSearchIdx = 0;
+	let msgSearchInputEl: HTMLInputElement;
+
+	$: msgSearchMatches = computeMsgMatches(msgSearchQuery, $messages);
+
+	function computeMsgMatches(q: string, msgs: DMMessage[]): string[] {
+		const s = q.trim().toLowerCase();
+		if (!s) return [];
+		return msgs
+			.filter((m) => !m.is_deleted && m.text && m.text.toLowerCase().includes(s))
+			.map((m) => m.id);
+	}
+
+	async function onMsgSearchInput() {
+		await tick();
+		msgSearchIdx = msgSearchMatches.length - 1; // к самому свежему совпадению
+		if (msgSearchIdx >= 0) scrollToMessage(msgSearchMatches[msgSearchIdx]);
+	}
+
+	function stepMsgSearch(delta: number) {
+		if (msgSearchMatches.length === 0) return;
+		msgSearchIdx = (msgSearchIdx + delta + msgSearchMatches.length) % msgSearchMatches.length;
+		scrollToMessage(msgSearchMatches[msgSearchIdx]);
+	}
+
+	function openMsgSearch() {
+		msgSearchOpen = true;
+		tick().then(() => msgSearchInputEl?.focus());
+	}
+	function closeMsgSearch() {
+		msgSearchOpen = false;
+		msgSearchQuery = '';
+		msgSearchIdx = 0;
+	}
+
 	// ⚠️ Скроллим ТОЛЬКО через scrollToBottom(). Прямая запись
 	// `messagesWindow.scrollTop = ...` здесь вешала весь сайт: см. подробности
 	// в $lib/utils/scroll.ts — коротко, `bind:this` это `mutable_source`, запись
@@ -598,8 +637,50 @@
 					</div>
 				{/if}
 
+				<button
+					class="search-toggle"
+					on:click={() => (msgSearchOpen ? closeMsgSearch() : openMsgSearch())}
+					aria-label={$t('chat.search_in_chat')}
+					title={$t('chat.search_in_chat')}
+				>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+						<circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" />
+					</svg>
+				</button>
 				<button class="close-btn" on:click={handleCloseChat} aria-label={$t('chat.close_dialog')}>×</button>
 			</div>
+
+			{#if msgSearchOpen}
+				<div class="search-bar">
+					<input
+						class="search-input"
+						bind:this={msgSearchInputEl}
+						bind:value={msgSearchQuery}
+						on:input={onMsgSearchInput}
+						placeholder={$t('chat.search_placeholder')}
+					/>
+					<span class="search-count">
+						{#if msgSearchMatches.length}{msgSearchIdx + 1}/{msgSearchMatches.length}{:else if msgSearchQuery.trim()}{$t('chat.search_none')}{/if}
+					</span>
+					<button
+						class="search-nav"
+						on:click={() => stepMsgSearch(-1)}
+						disabled={!msgSearchMatches.length}
+						aria-label={$t('chat.search_prev')}
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 15l-6-6-6 6" /></svg>
+					</button>
+					<button
+						class="search-nav"
+						on:click={() => stepMsgSearch(1)}
+						disabled={!msgSearchMatches.length}
+						aria-label={$t('chat.search_next')}
+					>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M6 9l6 6 6-6" /></svg>
+					</button>
+					<button class="search-close" on:click={closeMsgSearch} aria-label={$t('chat.close_view')}>×</button>
+				</div>
+			{/if}
 
 			<div class="messages-window" bind:this={messagesWindow} on:scroll={onListScroll}>
 				{#if $messages.length === 0}
@@ -976,6 +1057,66 @@
 		:global(.msg-flash) {
 			animation: none;
 		}
+	}
+
+	/* ── Поиск по чату ───────────────────────────────────────────────────── */
+	.search-toggle,
+	.search-nav,
+	.search-close {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: none;
+		border: none;
+		color: #94a3b8;
+		cursor: pointer;
+		padding: 4px;
+		border-radius: 6px;
+		transition:
+			color 0.15s,
+			background 0.15s;
+	}
+	.search-toggle:hover,
+	.search-nav:hover:not(:disabled),
+	.search-close:hover {
+		color: var(--cyber-yellow, #fcee0a);
+		background: rgba(255, 255, 255, 0.06);
+	}
+	.search-nav:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+	.search-close {
+		font-size: 1.2rem;
+		line-height: 1;
+	}
+	.search-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.4rem 0.6rem;
+		background: rgba(10, 12, 18, 0.85);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+	.search-input {
+		flex: 1;
+		min-width: 0;
+		background: transparent;
+		border: none;
+		outline: none;
+		color: #e2e8f0;
+		font-size: 0.9rem;
+		padding: 0.2rem 0.1rem;
+	}
+	.search-input::placeholder {
+		color: #64748b;
+	}
+	.search-count {
+		font-size: 0.72rem;
+		color: #94a3b8;
+		white-space: nowrap;
+		min-width: 2rem;
+		text-align: right;
 	}
 
 	.empty-thread {
