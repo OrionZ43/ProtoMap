@@ -27,6 +27,7 @@ export { getOrCreateReferralCode, claimReferral, getReferralStatus, finishReferr
 export { onChannelCommentWritten, onChannelPostCreated, onChannelPostDeleted, onChannelDeleted } from './channelComments';
 export { onChannelCommentReplyCreated, onChannelPostNotify, sendAnnouncement } from './notifications';
 export { createGroupInvite, joinGroupByInvite, onGroupDeleted } from './groups';
+export { onDmMessageSoftDeleted, onGroupMessageSoftDeleted } from './chatCleanup';
 export {
     activityOnUserWrite, activityOnAdminWrite, activityOnProfileComment, activityOnChatMessage,
     activityOnChannelWrite, activityOnChannelPost, activityOnChannelComment, activityOnReport,
