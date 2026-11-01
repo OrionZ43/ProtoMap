@@ -29,6 +29,7 @@ export { onChannelCommentReplyCreated, onChannelPostNotify, sendAnnouncement } f
 export { createGroupInvite, joinGroupByInvite, onGroupDeleted } from './groups';
 export { onDmMessageSoftDeleted, onGroupMessageSoftDeleted } from './chatCleanup';
 export { forwardMessage } from './forward';
+export { purchaseGroupWallpaper } from './groupWallpaper';
 export {
     activityOnUserWrite, activityOnAdminWrite, activityOnProfileComment, activityOnChatMessage,
     activityOnChannelWrite, activityOnChannelPost, activityOnChannelComment, activityOnReport,

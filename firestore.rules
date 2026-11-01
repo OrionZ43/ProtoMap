@@ -754,8 +754,13 @@ service cloud.firestore {
                     && request.resource.data.name.size() >= 3
                     && request.resource.data.name.size() <= 50;
 
-      allow update: if isAdmin()
-                    || (isAuthenticated() && resource.data.ownerUid == request.auth.uid)
+      // wallpaperId/ownedWallpapers — только сервер (покупка обоев за ProtoCoins,
+      // экономика): ни владелец, ни админ не пишут их с клиента (см. economy.md,
+      // пишет purchaseGroupWallpaper через Admin SDK в обход правил).
+      allow update: if (isAdmin()
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['wallpaperId', 'ownedWallpapers']))
+                    || (isAuthenticated() && resource.data.ownerUid == request.auth.uid
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['wallpaperId', 'ownedWallpapers']))
                     || (
                          // Генерация инвайта участниками
                          isAuthenticated()
