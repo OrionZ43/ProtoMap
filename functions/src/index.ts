@@ -30,6 +30,7 @@ export { createGroupInvite, joinGroupByInvite, onGroupDeleted } from './groups';
 export { onDmMessageSoftDeleted, onGroupMessageSoftDeleted } from './chatCleanup';
 export { forwardMessage } from './forward';
 export { purchaseGroupWallpaper } from './groupWallpaper';
+export { onGroupMessageMentions } from './mentions';
 export {
     activityOnUserWrite, activityOnAdminWrite, activityOnProfileComment, activityOnChatMessage,
     activityOnChannelWrite, activityOnChannelPost, activityOnChannelComment, activityOnReport,
@@ -37,6 +38,7 @@ export {
 } from './activity/triggers';
 export { activityAlert, activityDigest } from './activity/notify';
 import { notifyProfileComment, sendPushToUser } from './notifications';
+import { notifyMentions } from './mentions';
 import { runWith } from "firebase-functions/v1";
 
 
@@ -274,12 +276,14 @@ export const sendMessage = onCall(async (request) => {
 
     const sanitizedText = cleanText;
     const userRef = db.collection('users').doc(uid);
+    let authorName = '';
 
     try {
         await db.runTransaction(async (t) => {
             const userDoc = await t.get(userRef);
             if (!userDoc.exists) throw new HttpsError('not-found', 'Профиль не найден.');
             const userData = userDoc.data()!;
+            authorName = userData.username || '';
 
             if (userData.isBanned) throw new HttpsError('permission-denied', 'Вы заблокированы.');
 
@@ -310,6 +314,9 @@ export const sendMessage = onCall(async (request) => {
             t.set(chatRef, newMessage);
             t.update(userRef, { last_chat_message: admin.firestore.FieldValue.serverTimestamp() });
         });
+        // Упоминания @ник в общем чате: пуш + строка уведомления (без перехода — scope global).
+        // notifyMentions ловит свои ошибки и не роняет отправку.
+        await notifyMentions(sanitizedText, uid, authorName, { scope: 'global' }, {});
         return { status: 'success' };
     } catch (error: any) {
         if (error instanceof HttpsError) throw error;
