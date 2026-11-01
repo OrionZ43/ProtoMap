@@ -24,14 +24,14 @@ import { getFirestore } from 'firebase-admin/firestore';
 
 // --- ЦЕНЫ (PC). Впиши перед --apply. null = не задана → запись отменяется. ---
 const PRICES = {
-	appicon_sunset: null,
-	appicon_neon: null,
-	appicon_glitch: null,
-	appicon_cosmos: null,
-	appicon_gold: null,
-	appicon_holo: null,
-	appicon_circuit: null,
-	appicon_ember: null
+	appicon_sunset: 1500,
+	appicon_neon: 1500,
+	appicon_glitch: 2500,
+	appicon_cosmos: 2500,
+	appicon_gold: 5000,
+	appicon_holo: 4000,
+	appicon_circuit: 2000,
+	appicon_ember: 2000
 };
 
 // Названия совпадают с подписями внутри приложения (строки appicon_*).
