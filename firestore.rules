@@ -902,6 +902,25 @@ service cloud.firestore {
                         || (isAuthenticated() && resource.data.author_uid == request.auth.uid)
                         || (isAuthenticated() && get(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid)
                         || (isAuthenticated() && get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.role == 'admin');
+
+          // ── Голоса опроса ──────────────────────────────────────────────────
+          // Голос — только свой, у опроса (poll != null) и пока он не закрыт;
+          // member группы или подписчик канала. Счётчики poll.counts/poll.total
+          // пишет серверный триггер onPollVoteWritten; отдельные голоса читает
+          // только их автор (всем достаточно poll.counts на сообщении).
+          match /votes/{voterUid} {
+            allow read: if isAuthenticated() && voterUid == request.auth.uid;
+            allow create, update: if isAuthenticated()
+                          && isNotBanned()
+                          && voterUid == request.auth.uid
+                          && (request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids
+                              || isChannelSubscriber(groupId))
+                          && get(/databases/$(database)/documents/groups/$(groupId)/topics/$(topicId)/messages/$(messageId)).data.get('poll', null) != null
+                          && get(/databases/$(database)/documents/groups/$(groupId)/topics/$(topicId)/messages/$(messageId)).data.get('poll', {}).get('closed', false) == false
+                          && request.resource.data.optionIds is list
+                          && request.resource.data.optionIds.size() <= 20;
+            allow delete: if isAuthenticated() && voterUid == request.auth.uid;
+          }
         }
       }
 
