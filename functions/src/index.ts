@@ -32,6 +32,7 @@ export { forwardMessage } from './forward';
 export { purchaseGroupWallpaper } from './groupWallpaper';
 export { onGroupMessageMentions } from './mentions';
 export { onPollVoteWritten } from './polls';
+export { onAppVersionBumped } from './appUpdates';
 export {
     activityOnUserWrite, activityOnAdminWrite, activityOnProfileComment, activityOnChatMessage,
     activityOnChannelWrite, activityOnChannelPost, activityOnChannelComment, activityOnReport,

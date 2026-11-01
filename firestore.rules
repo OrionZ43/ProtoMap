@@ -415,7 +415,10 @@ service cloud.firestore {
         && request.resource.data.minimum is int
         && request.resource.data.force is bool
         && request.resource.data.flags is map
-        && request.resource.data.flags.values().hasOnly([true, false]);
+        && request.resource.data.flags.values().hasOnly([true, false])
+        // maintenance (опционально): { ru, en } — приложение показывает экран всем,
+        // кроме админов. Админка пишет set-ом: при записи НЕ стирать это поле.
+        && (!('maintenance' in request.resource.data) || request.resource.data.maintenance is map);
     }
 
     match /announcements/{announcementId} {
