@@ -33,6 +33,7 @@ export { purchaseGroupWallpaper } from './groupWallpaper';
 export { onGroupMessageMentions } from './mentions';
 export { onPollVoteWritten } from './polls';
 export { onAppVersionBumped } from './appUpdates';
+export { grantCredits } from './grantCredits';
 export {
     activityOnUserWrite, activityOnAdminWrite, activityOnProfileComment, activityOnChatMessage,
     activityOnChannelWrite, activityOnChannelPost, activityOnChannelComment, activityOnReport,

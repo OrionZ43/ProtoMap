@@ -469,6 +469,14 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Журнал админ-действий (начисление/списание кредитов grantCredits и т.п.):
+    // кто/кому/сколько/зачем/до/после. Читают админы, пишет только сервер
+    // (Admin SDK) — запись неизменяема.
+    match /admin_audit/{entryId} {
+      allow read:  if isAdmin();
+      allow write: if false;
+    }
+
     match /auth_logs/{deviceId} {
       allow list: if isAdmin();
       allow get:  if isAdmin()
