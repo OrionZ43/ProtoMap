@@ -208,6 +208,7 @@
                 <a href="/personal-data-policy">{$t('footer.pd_policy')}</a>
                 <a href="/privacy-policy">{$t('footer.policy')}</a>
                 <a href="/terms-of-service">{$t('footer.terms')}</a>
+                <a href="/account-deletion">{$t('account_deletion.page_title')}</a>
             </div>
             <p class="legal-contact">
                 {$t('about_page.contact_label')}
