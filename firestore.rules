@@ -847,6 +847,10 @@ service cloud.firestore {
                         && isNotBanned()
                         && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids
                         && request.resource.data.author_uid == request.auth.uid
+                        // Опрос создаётся «чистым»: без счётчиков (их пишет сервер) и открытым.
+                        && (request.resource.data.get('poll', null) == null
+                            || (!request.resource.data.poll.keys().hasAny(['counts', 'total'])
+                                && request.resource.data.poll.get('closed', false) == false))
                         && (
                              !get(/databases/$(database)/documents/groups/$(groupId)/topics/$(topicId)).data.isLocked
                              || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid
@@ -894,8 +898,25 @@ service cloud.firestore {
           allow update: if isAuthenticated()
                         && request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberUids
                         && (
+                             // poll в списке: опрос автор не правит вообще — счётчики
+                             // пишет сервер (onPollVoteWritten), закрытие — ветка ниже.
                              (resource.data.author_uid == request.auth.uid
-                              && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['author_uid', 'createdAt', 'created_at', 'type']))
+                              && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['author_uid', 'createdAt', 'created_at', 'type', 'poll']))
+                             ||
+                             // Завершить опрос: автор сообщения, владелец или админ группы
+                             // ставят poll.closed = true. Меняется только poll, внутри него
+                             // только closed, и только false → true (переоткрыть нельзя).
+                             (isNotBanned()
+                              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['poll'])
+                              && resource.data.get('poll', null) != null
+                              && request.resource.data.poll.diff(resource.data.poll).affectedKeys().hasOnly(['closed'])
+                              && request.resource.data.poll.closed == true
+                              && resource.data.poll.get('closed', false) == false
+                              && (
+                                   resource.data.author_uid == request.auth.uid
+                                   || get(/databases/$(database)/documents/groups/$(groupId)).data.ownerUid == request.auth.uid
+                                   || get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.role == 'admin'
+                                 ))
                              ||
                              onlyOwnReactionChanged()
                              ||
@@ -930,7 +951,9 @@ service cloud.firestore {
                           && get(/databases/$(database)/documents/groups/$(groupId)/topics/$(topicId)/messages/$(messageId)).data.get('poll', {}).get('closed', false) == false
                           && request.resource.data.optionIds is list
                           && request.resource.data.optionIds.size() <= 20;
-            allow delete: if isAuthenticated() && voterUid == request.auth.uid;
+            // Закрытый опрос заморожен: голос не отзывается, итог не меняется.
+            allow delete: if isAuthenticated() && voterUid == request.auth.uid
+                          && get(/databases/$(database)/documents/groups/$(groupId)/topics/$(topicId)/messages/$(messageId)).data.get('poll', {}).get('closed', false) == false;
           }
         }
       }

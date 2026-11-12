@@ -146,3 +146,124 @@ describe('announcements', () => {
 		await assertFails(setDoc(doc(testEnv.authenticatedContext(ADMIN).firestore(), 'announcements/a2'), { title: 'T', text: 'x' }));
 	});
 });
+
+describe('опросы: сообщение темы и голоса', () => {
+	const OWNER = 'owner_uid';
+	const AUTHOR = 'author_uid';
+	const MEMBER = 'member_uid';
+	const GADMIN = 'gadmin_uid';
+	const OUTSIDER = 'outsider_uid';
+	const MSG = 'groups/g1/topics/t1/messages/m1';
+	const NEW_MSG = 'groups/g1/topics/t1/messages/m2';
+	const vote = (uid: string) => `${MSG}/votes/${uid}`;
+	const POLL = { options: [{ id: 'a', text: 'A' }, { id: 'b', text: 'B' }], multiple: false };
+	const as = (uid: string) => testEnv.authenticatedContext(uid).firestore();
+
+	async function seed(poll: Record<string, unknown> = POLL) {
+		await testEnv.withSecurityRulesDisabled(async (ctx) => {
+			const db = ctx.firestore();
+			await setDoc(doc(db, 'groups/g1'), { ownerUid: OWNER, memberUids: [OWNER, AUTHOR, MEMBER, GADMIN] });
+			await setDoc(doc(db, 'groups/g1/members', GADMIN), { role: 'admin' });
+			await setDoc(doc(db, 'groups/g1/topics/t1'), { isLocked: false });
+			await setDoc(doc(db, MSG), { author_uid: AUTHOR, type: 'POLL', text: 'Вопрос?', poll, createdAt: new Date() });
+		});
+	}
+	async function seedVote(uid: string) {
+		await testEnv.withSecurityRulesDisabled(async (ctx) => {
+			await setDoc(doc(ctx.firestore(), vote(uid)), { optionIds: ['a'] });
+		});
+	}
+
+	beforeEach(async () => {
+		await seed();
+	});
+
+	it('автор не может подделать счётчики', async () => {
+		await assertFails(updateDoc(doc(as(AUTHOR), MSG), { 'poll.counts': { a: 999 }, 'poll.total': 999 }));
+	});
+
+	it('автор не может переписать варианты после голосования', async () => {
+		await assertFails(updateDoc(doc(as(AUTHOR), MSG), { 'poll.options': [{ id: 'a', text: 'Другое' }] }));
+	});
+
+	it('автор по-прежнему правит текст (регрессия)', async () => {
+		await assertSucceeds(updateDoc(doc(as(AUTHOR), MSG), { edited_text: 'Вопрос (уточнён)', edited_at: new Date() }));
+	});
+
+	it('автор завершает свой опрос', async () => {
+		await assertSucceeds(updateDoc(doc(as(AUTHOR), MSG), { 'poll.closed': true }));
+	});
+
+	it('владелец группы завершает опрос', async () => {
+		await assertSucceeds(updateDoc(doc(as(OWNER), MSG), { 'poll.closed': true }));
+	});
+
+	it('админ группы завершает опрос', async () => {
+		await assertSucceeds(updateDoc(doc(as(GADMIN), MSG), { 'poll.closed': true }));
+	});
+
+	it('обычный участник не может завершить чужой опрос', async () => {
+		await assertFails(updateDoc(doc(as(MEMBER), MSG), { 'poll.closed': true }));
+	});
+
+	it('посторонний не может завершить', async () => {
+		await assertFails(updateDoc(doc(as(OUTSIDER), MSG), { 'poll.closed': true }));
+	});
+
+	it('завершение вместе с правкой текста — нельзя', async () => {
+		await assertFails(updateDoc(doc(as(AUTHOR), MSG), { 'poll.closed': true, edited_text: 'x' }));
+	});
+
+	it('переоткрыть закрытый опрос нельзя', async () => {
+		await seed({ ...POLL, closed: true });
+		await assertFails(updateDoc(doc(as(AUTHOR), MSG), { 'poll.closed': false }));
+	});
+
+	it('голос в открытом опросе — можно', async () => {
+		await assertSucceeds(setDoc(doc(as(MEMBER), vote(MEMBER)), { optionIds: ['a'], at: new Date() }));
+	});
+
+	it('голос в закрытом опросе — нельзя', async () => {
+		await seed({ ...POLL, closed: true });
+		await assertFails(setDoc(doc(as(MEMBER), vote(MEMBER)), { optionIds: ['a'], at: new Date() }));
+	});
+
+	it('голос за другого — нельзя', async () => {
+		await assertFails(setDoc(doc(as(MEMBER), vote(AUTHOR)), { optionIds: ['a'] }));
+	});
+
+	it('отозвать голос в открытом опросе — можно', async () => {
+		await seedVote(MEMBER);
+		await assertSucceeds(deleteDoc(doc(as(MEMBER), vote(MEMBER))));
+	});
+
+	it('отозвать голос в закрытом опросе — нельзя', async () => {
+		await seed({ ...POLL, closed: true });
+		await seedVote(MEMBER);
+		await assertFails(deleteDoc(doc(as(MEMBER), vote(MEMBER))));
+	});
+
+	it('создать опрос с готовыми счётчиками — нельзя', async () => {
+		await assertFails(setDoc(doc(as(MEMBER), NEW_MSG), {
+			author_uid: MEMBER, type: 'POLL', text: 'q', poll: { ...POLL, counts: { a: 50 }, total: 50 }, createdAt: new Date()
+		}));
+	});
+
+	it('создать сразу закрытым — нельзя', async () => {
+		await assertFails(setDoc(doc(as(MEMBER), NEW_MSG), {
+			author_uid: MEMBER, type: 'POLL', text: 'q', poll: { ...POLL, closed: true }, createdAt: new Date()
+		}));
+	});
+
+	it('создать чистый опрос — можно', async () => {
+		await assertSucceeds(setDoc(doc(as(MEMBER), NEW_MSG), {
+			author_uid: MEMBER, type: 'POLL', text: 'q', poll: POLL, createdAt: new Date()
+		}));
+	});
+
+	it('обычное сообщение без опроса создаётся как раньше (регрессия)', async () => {
+		await assertSucceeds(setDoc(doc(as(MEMBER), NEW_MSG), {
+			author_uid: MEMBER, type: 'TEXT', text: 'привет', createdAt: new Date()
+		}));
+	});
+});
