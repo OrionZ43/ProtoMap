@@ -25,9 +25,14 @@
 **Правильно (предложение Android, принято):**
 - **`private/server`** — только сервер пишет: `allow read: if isOwner(userId); allow write: if false;`
   Admin SDK пишет в обход правил. Сюда — все СЕРВЕРНЫЕ чувствительные поля.
-- **`private/data`** — остаётся как есть (owner read+write): туда клиент пишет `fcmToken`
+- **`private/data`** — остаётся записываемым владельцем: туда клиент пишет `fcmToken`
   (он уже там, `data/push/PushTokens.kt`; у сервера есть запасное чтение
-  `functions/src/notifications.ts:79`).
+  `functions/src/notifications.ts:79`). По Android-сессии на 12.11.2026 новое приложение
+  пишет сюда **ровно три поля**, все через `set` с `merge`: `fcmToken`, `mutedChats`,
+  `pinnedChats` (массивы ключей: chatId лички, `group:{id}`, `channel:{id}`); `private/server`
+  только читает. Значит, запись можно сузить:
+  `allow write: if isOwner(userId) && request.resource.data.keys().hasOnly(['fcmToken', 'mutedChats', 'pinnedChats'])`
+  — тогда сюда нельзя положить ничего, во что сервер мог бы поверить.
 - **Убрать подстановочный `match /private/{docId}`** — правила складываются через ИЛИ, и пока
   wildcard есть, `write: if false` на `private/server` не работает (wildcard-allow перекрывает).
   Вместо него — явные `match /private/data` и `match /private/server`.

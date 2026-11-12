@@ -3,7 +3,7 @@
 Active, verified defects. Each entry: what, where, how it was verified, what to do.
 Remove an entry when it's fixed — this file is only useful if it's true.
 
-Last verified: **2026-09-11** for 2; **2026-10-21** for 3, 5–7 and 9 (against the working tree
+Last verified: **2026-09-11** for 2; **2026-10-21** for 3, 5–7 and 9; **2026-11-12** for 10 (against the working tree
 and, where stated, against prod). Numbers are kept stable when an entry is removed — other
 documents refer to them.
 
@@ -153,3 +153,24 @@ are clean.
 
 **Do:** put `ESLINT_USE_FLAT_CONFIG=false` into the `lint` script (`cross-env` on Windows) or give
 `functions` its own flat config; reformatting the tree, if wanted, is a separate isolated commit.
+
+---
+
+## 10. Правка своих сообщений — чёрный список полей (группы и лички)
+
+**Где:** `firestore.rules` — ветка автора в update сообщений темы группы
+(`groups/{g}/topics/{t}/messages/{m}`) и сообщений лички (`chats/{id}/messages/{m}`).
+
+**Что:** автору разрешено менять у своего сообщения любое поле, кроме `author_uid`, `createdAt`,
+`created_at`, `type` (в группах с 2026-11-12 ещё `poll`). Значит, автор может переписать у
+старого сообщения `author_username` — показаться чужим ником, если клиент выводит сохранённое
+имя, а не берёт его по `author_uid`; подделать цитату (`reply_to_*` / `replyTo`), пометку
+пересылки (`forwarded_from`) или чужие реакции на своём сообщении. Опросы закрыты отдельно
+(2026-11-12, тесты в `tests/rules`).
+
+**Проверено:** чтением правил 2026-11-12; эксплуатацию на эмуляторе не гоняли.
+
+**Делать:** перевести ветку автора на белый список (`affectedKeys().hasOnly([...])`), но сначала
+собрать поля, которые оба приложения пишут при правке и удалении: новое — у Android-сессии,
+старое — `docs/OLD_APP_BEHAVIOR.md` в Android-репозитории. Иначе сломается правка сообщений у
+старого приложения. Покрыть тестами в `tests/rules`.
