@@ -10,6 +10,8 @@ import { econOp } from './activity/log';
 import { dayKey as minskDayKey, dayStart as minskDayStart, latestBrief, makeBrief } from './activity/brief';
 import { assertNotBanned, assertEmailVerified, checkGlobalRateLimit } from './guards';
 import { isBlockedBy, BLOCKED_MESSAGE } from './blocklist';
+import { ADVENT_COLLECTION } from './newyearTree.logic';
+import { getUnlockedAdventDay } from './newyearAdvent.logic';
 
 import { onRequest } from "firebase-functions/v2/https";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
@@ -623,17 +625,21 @@ export const getDailyBonus = onCall(async (request) => {
     assertEmailVerified(request.auth);
 
     const userRef = db.collection('users').doc(uid);
+    const adventRef = db.collection(ADVENT_COLLECTION).doc(uid);
 
     try {
         const result = await db.runTransaction(async (t) => {
-            const userDoc = await t.get(userRef);
+            const now = new Date();
+            const isNewYearEvent = getUnlockedAdventDay(now) > 0;
+            const [userDoc, adventDoc] = await Promise.all([
+                t.get(userRef),
+                isNewYearEvent ? t.get(adventRef) : Promise.resolve(null)
+            ]);
             if (!userDoc.exists) throw new HttpsError('not-found', 'User not found.');
 
             const data = userDoc.data() as any;
             const lastBonus = data.last_daily_bonus ? data.last_daily_bonus.toDate() : null;
             let currentStreak = data.daily_streak || 0;
-
-            const now = new Date();
 
             if (currentStreak >= 30) {
                 currentStreak = 0;
@@ -678,12 +684,31 @@ export const getDailyBonus = onCall(async (request) => {
                 econ_op: econOp('daily_bonus', dayToClaim)
             });
 
+            // В новогодний ивент (21 дек — 7 янв) ежедневный бонус дополнительно даёт +1 прокрутку игрушки на ёлку!
+            let newyearSpinGranted = false;
+            if (isNewYearEvent) {
+                const ad = adventDoc && adventDoc.exists ? (adventDoc.data() || {}) : {};
+                const starterGranted = ad.starter_granted === true;
+                const storedTokens = typeof ad.case_tokens === 'number' && Number.isFinite(ad.case_tokens)
+                    ? Math.max(0, Math.floor(ad.case_tokens))
+                    : 0;
+                const baseTokens = starterGranted ? storedTokens : storedTokens + 1;
+                t.set(adventRef, {
+                    starter_granted: true,
+                    case_tokens: baseTokens + 1,
+                    updatedAt: FieldValue.serverTimestamp()
+                }, { merge: true });
+                newyearSpinGranted = true;
+                rewardMessage += ' + 1 прокрутка игрушки для ёлки!';
+            }
+
             return {
                 status: 'success',
                 message: rewardMessage,
                 new_balance: newBalance,
                 streak: dayToClaim,
-                special_reward: specialReward
+                special_reward: specialReward,
+                newyear_spin_granted: newyearSpinGranted
             };
         });
 
@@ -2205,7 +2230,7 @@ function escapeMarkdownV2(text: string): string {
 }
 
 interface ReportData {
-    type: 'comment' | 'profile';
+    type: 'comment' | 'profile' | 'tree_ornament';
     reportedContentId: string;
     profileOwnerUid: string;
     reason: string;
@@ -2257,6 +2282,15 @@ export const reportContent = onCall(
                 if (commentDoc.exists) {
                     reportedContentText = commentDoc.data()?.text || '';
                 }
+            } else if (type === 'tree_ornament') {
+                const ornamentDoc = await db.collection('newyear_tree_2027')
+                    .doc(reportedContentId)
+                    .get();
+
+                if (ornamentDoc.exists) {
+                    const data = ornamentDoc.data() || {};
+                    reportedContentText = data.wish ? String(data.wish) : `[skin: ${data.skin || 'unknown'}]`;
+                }
             }
 
             await db.collection('reports').add({
@@ -2304,6 +2338,15 @@ export const reportContent = onCall(
 
                 if (type === 'profile') {
                     message += `👉 *Жалоба на профиль:* ${reportedUserLink}`;
+                } else if (type === 'tree_ornament') {
+                    message += `🎄 *Жалоба на игрушку на ёлке* от ${reportedUserLink}\n`;
+                    message += `📍 *Страница:* [Новогодняя ёлка](${BASE}/newyear)\n`;
+
+                    if (reportedContentText) {
+                        message += `\n*Текст пожелания:*\n\`\`\`\n${escapeMarkdownV2(reportedContentText)}\n\`\`\``;
+                    } else {
+                        message += `\n_(Игрушка не найдена или уже снята)_`;
+                    }
                 } else {
                     message += `👉 *Жалоба на комментарий пользователя* ${reportedUserLink}\n`;
                     message += `📍 *В профиле:* ${profileLink}\n`;
@@ -2733,3 +2776,6 @@ export const refreshAdminBrief = onCall({ timeoutSeconds: 120 }, async (request)
     if (!brief) throw new HttpsError('unavailable', 'Gemini не ответил — попробуйте позже.');
     return brief;
 });
+
+export { placeTreeOrnament, removeTreeOrnament } from './newyearTree';
+export { openOrnamentCase, claimAdventDay } from './newyearAdvent';

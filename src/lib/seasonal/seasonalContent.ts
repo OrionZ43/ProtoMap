@@ -8,7 +8,7 @@ export const SEASON_LINKS: Record<Season, string> = {
     anniversary: 'https://t.me/proto_map',
     halloween: 'https://vm.tiktok.com/ZMAqvpf1X/',
     winter: 'https://t.me/proto_map',
-    newyear: 'https://t.me/proto_map',
+    newyear: '/newyear',
     april: 'https://t.me/proto_map',
 };
 

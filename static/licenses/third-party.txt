@@ -354,6 +354,19 @@ SOFTWARE.
    Unbounded:
      Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
 
+   PixCyrillic (модификация Pixellari с кириллицей, /fonts/pixcyrillic/PixCyrillic.ttf):
+     https://github.com/lotva/pix-cyrillic (основан на Pixellari by Zacchary Dempsey-Plante)
+     Лицензия: SIL Open Font License 1.1
+
+7. Фоновая новогодняя музыка (/newyear/music/*.mp3) — OpenGameArt.org (CC0 1.0 Public Domain)
+   - winter-chimes.mp3: "Cheerful Christmas Time" by Tarush Singhal
+     https://opengameart.org/content/cheerful-christmas-time
+   - snowy-village.mp3: "Wintery loop" by Emma_MA
+     https://opengameart.org/content/wintery-loop
+   - starlight-box.mp3: "Christmas Special 4 (Instrumental)" by Pro Sensory
+     https://opengameart.org/content/christmas-special-4
+   Лицензия: CC0 1.0 Universal (Public Domain Dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+
 --------------------------------------------------------------------------------
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

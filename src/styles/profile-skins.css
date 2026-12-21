@@ -527,3 +527,69 @@
         animation: none;
     }
 }
+
+/* ==========================================================================
+   Новый год — фоны. 16-битные пиксель-арт сцены 240×150 (static/newyear/cosmetics/<id>.svg)
+   с встроенной CSS-анимацией (сияние, вращающийся маяк, дым, гирлянды) и бесшовным
+   слоем пиксельного снегопада .backdrop-motion поверх.
+   ========================================================================== */
+.profile-backdrop.bg_polar_aurora,
+.profile-backdrop.bg_frosty_morning,
+.profile-backdrop.bg_newyear_midnight {
+    --fx: .5;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.profile-backdrop.bg_polar_aurora { --fx-portrait: .88; }
+.profile-backdrop.bg_frosty_morning { --fx-portrait: .88; }
+.profile-backdrop.bg_newyear_midnight { --fx-portrait: .88; }
+
+@media (orientation: portrait) {
+    .profile-backdrop.bg_polar_aurora,
+    .profile-backdrop.bg_frosty_morning,
+    .profile-backdrop.bg_newyear_midnight {
+        --fx: var(--fx-portrait);
+    }
+}
+
+/* Бесшовный слой пиксельного снегопада (через transform) */
+@keyframes ny-snow-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-130px, 520px, 0); }
+}
+
+.profile-backdrop.bg_polar_aurora > .backdrop-motion,
+.profile-backdrop.bg_frosty_morning > .backdrop-motion,
+.profile-backdrop.bg_newyear_midnight > .backdrop-motion {
+    z-index: 3;
+    left: -130px;
+    right: -130px;
+    top: -520px;
+    bottom: 0;
+    background: 0 0 / 520px 520px repeat url('/newyear/cosmetics/snow-tile.svg');
+    image-rendering: pixelated;
+    animation: ny-snow-drift 22s linear infinite;
+}
+
+.profile-backdrop.bg_polar_aurora { background: #040816 calc(var(--fx) * 100%) 50% / cover no-repeat url('/newyear/cosmetics/bg_polar_aurora.svg'); }
+.profile-backdrop.bg_frosty_morning { background: #7cc0f2 calc(var(--fx) * 100%) 50% / cover no-repeat url('/newyear/cosmetics/bg_frosty_morning.svg'); }
+
+/* Контрастная морозно-стеклянная карточка профиля поверх светлого дневного фона */
+.profile-container.bg_frosty_morning-theme {
+    background: rgba(13, 25, 43, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    box-shadow:
+        0 22px 52px rgba(15, 35, 66, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+}
+
+.profile-backdrop.bg_newyear_midnight { background: #030612 calc(var(--fx) * 100%) 50% / cover no-repeat url('/newyear/cosmetics/bg_newyear_midnight.svg'); }
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-backdrop.bg_polar_aurora > .backdrop-motion,
+    .profile-backdrop.bg_frosty_morning > .backdrop-motion,
+    .profile-backdrop.bg_newyear_midnight > .backdrop-motion {
+        animation: none;
+    }
+}

@@ -412,134 +412,7 @@
 /* === [ WINTER COLLECTION: FIXED v3 ] === */
 /* ========================================= */
 
-/* --- 0. ГЛОБАЛЬНЫЙ ФИКС КОНТЕЙНЕРОВ --- */
-/* Это лечит обрезание и странный фон на карте/в профиле */
-
-.avatar-wrapper.frame_cryo, .avatar-wrapper.frame_festive, .avatar-wrapper.frame_aurora,
-.user-avatar-marker.frame_cryo, .user-avatar-marker.frame_festive, .user-avatar-marker.frame_aurora,
-.avatar-wrapper-popup.frame_cryo, .avatar-wrapper-popup.frame_festive, .avatar-wrapper-popup.frame_aurora,
-.comment-avatar-wrapper.frame_cryo, .comment-avatar-wrapper.frame_festive, .comment-avatar-wrapper.frame_aurora {
-    overflow: visible !important; /* Разрешаем рамке вылезать */
-    border-radius: 50% !important; /* Гарантируем круг */
-    background: transparent !important; /* Убираем лишние фоны */
-    box-shadow: none !important; /* Убираем старые тени, которые могли мешать */
-    transform-style: preserve-3d; /* Фикс для некоторых браузеров */
-}
-
-/* Убираем дефолтные бордеры у картинок внутри этих рамок */
-.frame_cryo img, .frame_festive img, .frame_aurora img {
-    border: none !important;
-    border-radius: 50% !important;
-    /* Важно: Картинка должна быть сверху подложек, но снизу наложений */
-    position: relative;
-    z-index: 5;
-}
-
-
-/* --- ANIMATIONS --- */
-
-@keyframes spin-slow {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-@keyframes festive-flash {
-    0%, 100% { filter: brightness(1); opacity: 0.8; }
-    50% { filter: brightness(1.3); opacity: 1; }
-}
-
-@keyframes aurora-wave {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-
-/* ------------------------------------------------ */
-/* 1. CRYO-STASIS (Ледяной щит)                     */
-/* ------------------------------------------------ */
-
-/* Внешнее кольцо (Лёд) */
-.frame_cryo::before {
-    content: ''; position: absolute;
-    inset: -4px; /* Выступает наружу */
-    border-radius: 50%;
-    border: 2px solid rgba(0, 243, 255, 0.6);
-    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5), inset 0 0 10px rgba(0, 243, 255, 0.3);
-    z-index: 10; /* Поверх аватарки */
-    pointer-events: none;
-}
-
-/* Вращающиеся осколки (Тонкие) */
-.frame_cryo::after {
-    content: ''; position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    border-top-color: #fff;
-    border-bottom-color: rgba(0, 243, 255, 0.5);
-    z-index: 11;
-    animation: spin-slow 8s linear infinite;
-    pointer-events: none;
-}
-
-
-/* ------------------------------------------------ */
-/* 2. FESTIVE_L00P (Гирлянда)                       */
-/* ------------------------------------------------ */
-
-/* Основное свечение (Сзади) */
-.frame_festive::before {
-    content: ''; position: absolute;
-    inset: -3px; /* Чуть шире */
-    border-radius: 50%;
-    z-index: 1; /* ПОД аватаркой (z-index картинки = 5) */
-    background: conic-gradient(
-        #ff003c, #ffd700, #00ff9d,
-        #ff003c, #ffd700, #00ff9d,
-        #ff003c
-    );
-    filter: blur(2px);
-    animation: spin-slow 4s linear infinite;
-}
-
-/* Четкий контур (Сверху) */
-.frame_festive::after {
-    content: ''; position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    z-index: 10; /* ПОВЕРХ аватарки */
-    border: 2px dashed rgba(255, 255, 255, 0.6);
-    animation: spin-slow 12s linear infinite reverse, festive-flash 2s ease-in-out infinite;
-    pointer-events: none;
-}
-
-
-/* ------------------------------------------------ */
-/* 3. AURORA (Северное сияние)                      */
-/* ------------------------------------------------ */
-
-/* Подложка с градиентом */
-.frame_aurora::before {
-    content: ''; position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    z-index: 1; /* Под аватаркой */
-    background: linear-gradient(120deg, #00ff9d, #00f3ff, #bd00ff, #00ff9d);
-    background-size: 300% 300%;
-    animation: aurora-wave 3s ease infinite;
-}
-
-/* Внутренний блик (Сверху) */
-.frame_aurora::after {
-    content: ''; position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    z-index: 10; /* Поверх */
-    box-shadow: inset 0 0 8px rgba(0, 243, 255, 0.6);
-    border: 1px solid rgba(255,255,255,0.3);
-    pointer-events: none;
-}
+/* Новогодние рамки (frame_cryo, frame_festive, frame_aurora) перенесены на SVG-движок в конец файла */
 
 /* ------------------------------------------------ */
 /* 4. TRUE GAMBLER (LUDOMAN) - THIN & CRISP         */
@@ -1366,6 +1239,193 @@
 @media (prefers-reduced-motion: reduce) {
     .avatar-wrapper.frame_cat_familiar::before,
     .avatar-wrapper.frame_pumpkin_head::before {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   Новый год — 5 рамок: обновлённые frame_cryo, frame_festive, frame_aurora
+   и новые frame_pine_wreath («Хвойный венок»), frame_starlight («Зимнее созвездие»).
+   Картинки — static/newyear/cosmetics/ (SVG 200×200, аватар r=50 в центре, inset: -50%).
+   В профиле, магазине и инвентаре (.avatar-wrapper) — полная версия с анимацией;
+   на карте, в попапах, чате и комментариях — неподвижная облегчённая (-lite.svg).
+   ========================================================================== */
+.avatar-wrapper.frame_pine_wreath,
+.user-avatar-marker.frame_pine_wreath,
+.avatar-wrapper-popup.frame_pine_wreath,
+.comment-avatar-wrapper.frame_pine_wreath,
+.avatar-wrapper.frame_starlight,
+.user-avatar-marker.frame_starlight,
+.avatar-wrapper-popup.frame_starlight,
+.comment-avatar-wrapper.frame_starlight,
+.avatar-wrapper.frame_cryo,
+.user-avatar-marker.frame_cryo,
+.avatar-wrapper-popup.frame_cryo,
+.comment-avatar-wrapper.frame_cryo,
+.avatar-wrapper.frame_festive,
+.user-avatar-marker.frame_festive,
+.avatar-wrapper-popup.frame_festive,
+.comment-avatar-wrapper.frame_festive,
+.avatar-wrapper.frame_aurora,
+.user-avatar-marker.frame_aurora,
+.avatar-wrapper-popup.frame_aurora,
+.comment-avatar-wrapper.frame_aurora {
+    position: relative;
+    isolation: isolate;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.avatar-wrapper.frame_pine_wreath > :is(img, .avatar-placeholder),
+.user-avatar-marker.frame_pine_wreath img,
+.avatar-wrapper-popup.frame_pine_wreath img,
+.comment-avatar-wrapper.frame_pine_wreath img,
+.avatar-wrapper.frame_starlight > :is(img, .avatar-placeholder),
+.user-avatar-marker.frame_starlight img,
+.avatar-wrapper-popup.frame_starlight img,
+.comment-avatar-wrapper.frame_starlight img,
+.avatar-wrapper.frame_cryo > :is(img, .avatar-placeholder),
+.user-avatar-marker.frame_cryo img,
+.avatar-wrapper-popup.frame_cryo img,
+.comment-avatar-wrapper.frame_cryo img,
+.avatar-wrapper.frame_festive > :is(img, .avatar-placeholder),
+.user-avatar-marker.frame_festive img,
+.avatar-wrapper-popup.frame_festive img,
+.comment-avatar-wrapper.frame_festive img,
+.avatar-wrapper.frame_aurora > :is(img, .avatar-placeholder),
+.user-avatar-marker.frame_aurora img,
+.avatar-wrapper-popup.frame_aurora img,
+.comment-avatar-wrapper.frame_aurora img {
+    position: relative;
+    z-index: 1;
+}
+
+.user-avatar-marker.frame_pine_wreath img,
+.user-avatar-marker.frame_starlight img,
+.user-avatar-marker.frame_cryo img,
+.user-avatar-marker.frame_festive img,
+.user-avatar-marker.frame_aurora img {
+    border: none !important;
+    border-radius: 50%;
+}
+
+.avatar-wrapper.frame_pine_wreath::after,
+.user-avatar-marker.frame_pine_wreath::after,
+.avatar-wrapper-popup.frame_pine_wreath::after,
+.comment-avatar-wrapper.frame_pine_wreath::after,
+.avatar-wrapper.frame_starlight::after,
+.user-avatar-marker.frame_starlight::after,
+.avatar-wrapper-popup.frame_starlight::after,
+.comment-avatar-wrapper.frame_starlight::after,
+.avatar-wrapper.frame_cryo::after,
+.user-avatar-marker.frame_cryo::after,
+.avatar-wrapper-popup.frame_cryo::after,
+.comment-avatar-wrapper.frame_cryo::after,
+.avatar-wrapper.frame_festive::after,
+.user-avatar-marker.frame_festive::after,
+.avatar-wrapper-popup.frame_festive::after,
+.comment-avatar-wrapper.frame_festive::after,
+.avatar-wrapper.frame_aurora::after,
+.user-avatar-marker.frame_aurora::after,
+.avatar-wrapper-popup.frame_aurora::after,
+.comment-avatar-wrapper.frame_aurora::after {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    z-index: 2;
+    pointer-events: none;
+    background: center / 100% 100% no-repeat;
+    border: none;
+    box-shadow: none;
+    animation: none;
+}
+
+.avatar-wrapper.frame_pine_wreath::after {
+    background-image: url('/newyear/cosmetics/frame_pine_wreath.svg');
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+.user-avatar-marker.frame_pine_wreath::after,
+.avatar-wrapper-popup.frame_pine_wreath::after,
+.comment-avatar-wrapper.frame_pine_wreath::after {
+    background-image: url('/newyear/cosmetics/frame_pine_wreath-lite.svg');
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.avatar-wrapper.frame_starlight::after {
+    background-image: url('/newyear/cosmetics/frame_starlight.svg');
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+.user-avatar-marker.frame_starlight::after,
+.avatar-wrapper-popup.frame_starlight::after,
+.comment-avatar-wrapper.frame_starlight::after {
+    background-image: url('/newyear/cosmetics/frame_starlight-lite.svg');
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.avatar-wrapper.frame_cryo::after { background-image: url('/newyear/cosmetics/frame_cryo.svg'); }
+.user-avatar-marker.frame_cryo::after,
+.avatar-wrapper-popup.frame_cryo::after,
+.comment-avatar-wrapper.frame_cryo::after { background-image: url('/newyear/cosmetics/frame_cryo-lite.svg'); }
+
+.avatar-wrapper.frame_festive::after { background-image: url('/newyear/cosmetics/frame_festive.svg'); }
+.user-avatar-marker.frame_festive::after,
+.avatar-wrapper-popup.frame_festive::after,
+.comment-avatar-wrapper.frame_festive::after { background-image: url('/newyear/cosmetics/frame_festive-lite.svg'); }
+
+.avatar-wrapper.frame_aurora::after { background-image: url('/newyear/cosmetics/frame_aurora.svg'); }
+.user-avatar-marker.frame_aurora::after,
+.avatar-wrapper-popup.frame_aurora::after,
+.comment-avatar-wrapper.frame_aurora::after { background-image: url('/newyear/cosmetics/frame_aurora-lite.svg'); }
+
+/* Пиксельная рамка Зимнее созвездие сама несёт чёткие анимированные искры внутри SVG */
+
+/* Холодная морозная дымка по кромке Крио-стазиса */
+.avatar-wrapper.frame_cryo::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 53%, transparent 24%, rgba(56, 189, 248, .38) 27.5%, rgba(186, 230, 253, .16) 31%, transparent 35%);
+    animation: hw-breathe 3.6s ease-in-out infinite alternate;
+}
+
+/* Переливающийся ореол северного сияния вокруг рамки Полярное сияние */
+@keyframes ny-aurora-flow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.avatar-wrapper.frame_aurora::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    z-index: 1;
+    pointer-events: none;
+    background: conic-gradient(
+        from 0deg,
+        rgba(0, 255, 157, 0.72),
+        rgba(34, 211, 238, 0.68),
+        rgba(168, 85, 247, 0.75),
+        rgba(244, 114, 182, 0.58),
+        rgba(56, 189, 248, 0.68),
+        rgba(0, 255, 157, 0.72)
+    );
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent 24.5%, #000 26.5%, #000 31.5%, transparent 36%);
+    mask: radial-gradient(circle at 50% 50%, transparent 24.5%, #000 26.5%, #000 31.5%, transparent 36%);
+    filter: blur(5px);
+    animation: ny-aurora-flow 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar-wrapper.frame_starlight::before,
+    .avatar-wrapper.frame_cryo::before,
+    .avatar-wrapper.frame_aurora::before {
         animation: none;
     }
 }

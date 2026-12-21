@@ -7,12 +7,12 @@
 // поэтому скрытость задаёт это поле, общее для всех трёх.
 
 /**
- * Не продаются никогда: выдаются вручную или за особые заслуги. Список остался
- * от страницы магазина; у frame_dev и frame_cryo в базе нет is_hidden.
+ * Не продаются никогда: выдаются вручную или за особые заслуги.
+ * Сезонные рамки (включая frame_cryo, frame_festive, frame_aurora) управляются
+ * окном available_from / available_until и полем is_hidden в shop_items.
  */
 export const HIDDEN_ITEM_IDS: readonly string[] = [
-  "frame_dev", "frame_beta", "frame_ludoman",
-  "frame_aurora", "frame_cryo", "frame_festive",
+  "frame_dev", "frame_beta", "frame_ludoman", "frame_anniversary",
 ];
 
 /**

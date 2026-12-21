@@ -123,8 +123,13 @@
                 </span>
             </a>
 
-             <div class="seasonal-phrase-container hidden xl:block">
-                 <a href={seasonal.link} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+             <div class="seasonal-phrase-container" class:newyear-compact={season === 'newyear'}>
+                 <a
+                     href={seasonal.link}
+                     target={seasonal.link.startsWith('/') ? undefined : '_blank'}
+                     rel={seasonal.link.startsWith('/') ? undefined : 'noopener noreferrer'}
+                     class="hover:text-cyan-400 transition-colors"
+                 >
                     {seasonal.phrase}
                  </a>
             </div>
@@ -147,6 +152,16 @@
                 {$t('nav.casino')}
                 <div class="tab-line"></div>
             </a>
+            {#if season === 'newyear'}
+                <a href="/newyear" class="nav-tab newyear-tab" class:active={isActive('/newyear')}>
+                    <svg class="ny-nav-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2" />
+                        <line x1="12" y1="18" x2="12" y2="22" />
+                    </svg>
+                    {$t('nav.newyear_tree')}
+                    <div class="tab-line cyan"></div>
+                </a>
+            {/if}
             <a href="/about" class="nav-tab" class:active={isActive('/about')}>
                 {$t('nav.about')}
                 <div class="tab-line"></div>
@@ -301,6 +316,15 @@
                     {#if hasUnreadNews} <span class="notification-dot mobile"></span> {/if}
                 </a>
                 <a href="/casino" class="mobile-link glitch-text-mobile" class:active={isActive('/casino')}>{$t('nav.casino')}</a>
+                {#if season === 'newyear'}
+                    <a href="/newyear" class="mobile-link text-cyan-300" class:active={isActive('/newyear')}>
+                        <svg class="ml-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2" />
+                            <line x1="12" y1="18" x2="12" y2="22" />
+                        </svg>
+                        {$t('nav.newyear_tree')}
+                    </a>
+                {/if}
                 <a href="/about" class="mobile-link" class:active={isActive('/about')}>{$t('nav.about')}</a>
 
                 <a href="/ai-policy" class="mobile-link text-red-400" class:active={isActive('/ai-policy')}>
@@ -448,6 +472,9 @@
     @media (min-width: 1024px) {
         .seasonal-phrase-container { border-left: 1px solid #374151; padding-left: 0.75rem; font-size: 0.75rem; max-width: none; white-space: nowrap; }
     }
+    @media (min-width: 1280px) and (max-width: 1535px) {
+        .seasonal-phrase-container.newyear-compact { display: none; }
+    }
     @media (max-width: 768px) {
         .logo-container { width: 42px; height: 42px; }
     }
@@ -480,6 +507,10 @@
     }
     .nav-tab:hover .tab-line, .nav-tab.active .tab-line { transform: scaleX(1); }
     .tab-line.red { background: var(--cyber-red, #ff003c); box-shadow: 0 -2px 10px var(--cyber-red, #ff003c); }
+    .tab-line.cyan { background: #38bdf8; box-shadow: 0 -2px 10px #38bdf8; }
+    .newyear-tab { gap: 0.35rem; color: #7dd3fc; }
+    .newyear-tab:hover, .newyear-tab.active { color: #e0f2fe; text-shadow: 0 0 10px rgba(56, 189, 248, 0.65); }
+    .ny-nav-icon { flex-shrink: 0; }
 
     .glitch-link:hover {
         animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;

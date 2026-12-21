@@ -25,6 +25,31 @@ So the split is:
 
 ---
 
+## 2026-12-21 (64) — Новый год 2026/2027: пиксель-арт косметика, интерактивная ёлка /newyear, шкатулка игрушек и подземный адвент-календарь
+
+**Что.**
+- **Косметика профиля (`scripts/build-pixel-cosmetics.mjs`, `static/newyear/cosmetics/`, `src/styles/cosmetics.css`, `src/styles/profile-skins.css`):**
+  - 3 анимированных 16-битных пиксель-арт фона `240×150` с чётким `image-rendering: pixelated` и бесшовным пиксельным снегопадом `snow-tile.svg`: `bg_polar_aurora` («Полярное сияние» — одна волна авроры, равномерно вращающийся 8-шаговый симметричный луч маяка, домик с дымом), светлый дневной `bg_frosty_morning` («Морозное утро» — альпийские пики, шале на цоколе с заборчиком и дымом + контрастная карточка `.bg_frosty_morning-theme`) и `bg_newyear_midnight` («Лесная полночь» — ночной лес, ёлка с игрушками и 4-фазными мигающими гирляндами, подарки с бантиками).
+  - 2 новые пиксель-арт рамки `96×96` (+ `-lite.svg` для карты/чата): `frame_pine_wreath` («Хвойный венок») и `frame_starlight` («Зимнее созвездие»); 3 вернувшиеся зимние рамки `frame_cryo`, `frame_festive`, `frame_aurora` с редизайном.
+  - Dev-only страница мок-профиля `src/routes/dev/newyear-preview/` (`if (!dev) throw error(404)`).
+- **Каталог магазина (`src/lib/shop/newyear.json`, `scripts/seed-newyear-shop.mjs`, `functions/src/shopRules.ts`, `src/lib/server/seasonPreview.ts`, `src/routes/casino/shop/+page.server.ts`):** сезонное окно `15.12.2026 — 15.01.2027` для всех 8 новогодних предметов; `frame_anniversary` («First Year Party») добавлен в `HIDDEN_ITEM_IDS` и скрыт в сиде (`is_hidden: true`) без удаления у владельцев.
+- **Страница `/newyear` — общая пиксельная ёлка, шкатулка игрушек и подземный адвент (`src/routes/newyear/`, `src/lib/newyear/`, `src/lib/components/Navbar.svelte`, `src/lib/seasonal/seasonalContent.ts`):**
+  - Единая 16-битная пиксельная сцена `540×270` (`pixelUnifiedScene.ts`, `PixelTreeCanvas.svelte`) без mixels, с общей ёлкой, участниками, подписями и пожеланиями на 2027 год.
+  - 28 пиксельных игрушек `13×15` (`pixelSprites.ts`) 5 редкостей (`common 52%`, `rare 30%`, `epic 14%`, `legendary 4%` + 3 эксклюзива адвента).
+  - Рулетка «Шкатулка игрушек» (`PixelCaseModal.svelte`) с `rAF`-физикой и точной центровкой стрелки + Web Audio 16-bit SFX (`pixelSfx.ts`).
+  - Бесшовный подземный адвент-календарь (`PixelUndergroundBackdrop.svelte`, `PixelAdventCalendar.svelte`) на 11 дней (21–31 декабря 2026, `Europe/Minsk` UTC+3), с финальной наградой 31 декабря **5000 PC + «Корона 2027» + 35 осколков**.
+  - Свой хостинг шрифта `PixCyrillic` (`static/fonts/pixcyrillic/PixCyrillic.ttf`, SIL OFL 1.1) и 3 фоновых трека CC0 1.0 (`Winter Bells` включён по умолчанию при активном звуке в настройках; мгновенная регулировка громкости в `PixelMusicPlayer.svelte`); лицензии в `static/licenses/third-party.txt`.
+- **Бэкенд и правила (`functions/src/newyearTree*.ts`, `functions/src/newyearAdvent*.ts`, `functions/src/index.ts`, `firestore.rules`):**
+  - Callable-функции `placeTreeOrnament`, `removeTreeOrnament` (с `admin_audit`), `openOrnamentCase`, `claimAdventDay` (атомарные транзакции + `econOp`, защита от дублей +75 PC), поддержка жалоб `type: 'tree_ornament'` в `reportContent`.
+  - Ежедневный бонус `getDailyBonus` выдаёт `+1` прокрутку шкатулки игрушек в окне `21.12.2026 — 07.01.2027`.
+  - Правила `firestore.rules` (`newyear_tree_2027/{uid}` — публичное чтение / запись только сервером; `advent_2026/{uid}` — чтение только владельцем / list и write запрещены).
+
+**Почему.** Праздничное новогоднее обновление ProtoMap к 2027 году в едином уютном 16-битном стиле.
+
+**Как проверено.** `npm --prefix functions run build` (0 ошибок), `vitest` (`newyearTree.logic.test.ts` 8/8, `treeGeometry.test.ts` + `rules.test.ts` 12/12), `firebase deploy --only firestore:rules` (released), `seed-newyear-shop.mjs --apply` (записаны 5 новых, обновлены 3 зимних, скрыт `frame_anniversary`), `firebase deploy --only functions:...` (7/7 в `europe-west1`), полная сборка SvelteKit `npm run build` и визуальная проверка в Chromium всех фонов, рамок и страницы `/newyear`. **Firebase (правила, функции и каталог) в проде; фронт готов к пушу на Vercel.**
+
+---
+
 ## 2026-11-12 (63) — Страница удаления аккаунта, шрифты со своего сайта, сверка юр-документов
 
 **Что.**

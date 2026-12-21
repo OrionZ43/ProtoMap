@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" width="240" height="150" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+<style>
+  .gl1 { animation: gl 2.4s steps(2) infinite; }
+  .gl2 { animation: gl 3.1s steps(2) infinite 0.8s; }
+  .gl3 { animation: gl 2.8s steps(2) infinite 1.5s; }
+  .sm { opacity: 0; }
+  .sm1 { animation: smokeRise 5.2s steps(8) infinite 0s; }
+  .sm2 { animation: smokeRise 5.2s steps(8) infinite 1.3s; }
+  .sm3 { animation: smokeRise 5.2s steps(8) infinite 2.6s; }
+  .sm4 { animation: smokeRise 5.2s steps(8) infinite 3.9s; }
+  @keyframes gl { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+  @keyframes smokeRise {
+    0% { transform: translate(0px, 0px); opacity: 0.88; }
+    50% { transform: translate(4px, -10px); opacity: 0.55; }
+    100% { transform: translate(10px, -20px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<g>
+  <image x="0" y="0" width="240" height="150" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACWCAYAAADg+AXVAAAOI0lEQVR42u2cvavmRxXH50/QQCBYBAmJkHRiCpGAiMGtJCDESqy0CJZqE9IHolgFO21s0kchXSQpUkRELEIC0V1EJETQZcMGs5G9Mk+Yx3nmzss5M2dezvy+A4ezc5/f287MZ77nnOd3r/n2r25dwWAwnWYwCDAYAIbBYAAYBoOxAH7h93dO/4CHh9fnocAwGBQYHh4eCgyDwaDA8PCHUmDXcYY++ujr6EOB4eF3yYGxs6GPvq6+OgW+/9Fbon14+G1yYHh4eF3+QoGdaehbJW3pa/v/oo9+rA8FhofXrsArm6+cuX7JU68Hg2kyKDD89j7WoMCLKnFtH6bHwsY5lnoeFBgefoCSxpQ1bH+7c91CkKHAnZU26T95k9dn5siw9VQ3ByMF3tR5JdVeUoFRikd/9T4FRh9KynHUDSAF8irjY7TlvNXKm1BiKO9aCktV3R5WuteKamywePYt7mgq1Lxx8646A8AtOW+rV5ITo9oK206Br0F2+6WkaQ2PqUBSq61Y7JsD/OrNTy8+GN0vfm+bymkz8F5AnDifev+R45GCUqLausp8oy/TV50Dx2C1LQWxJuWlAtmj0gplU6TAjuRZ3ild2C/mvAG0qZZU4kJOnHq+nn5ExZUK8Ox1AU/zRrvyUtrKOTGqqzDVClyjxC0Ar6i88PBQYIYCw2BQ4Ik5MAfeaxAvnAPDw1cpsLYSunQOjK8k0NfaRw4M5YXfRYG1+FYFxuTD7+JPCuzM/XBk3ypdrO8r76nvKeep3/A9cPR6nhLnnm/2eKGPvt/XqcAONuabWNix4bdU4BV2kpLyXVPKiBKX3oWOnU+9P3Z+9Ffsmx12ohK82KnhD5EDzzBf6fx+0ns5bJMv3Cf1fDDYStZVgcM2+iso7NDwUOBKSzUxZQ6VlNuH0sKgwOlficv9+U/snPDwExSY00q/jyqeEzOVF0oM20KBpeHl/FI5JgAGGwhwj78M0ZoTS/VhsK0BHvGXIDAhMBgT4L/cuVTB1fpUJa3NccP+6uOBPvpVCgyDwRYOobXtPK05L3Zy9HfoQ4FhsB1yYC3eKalUHx5es4cCw2BQYPije/edPsYDCgxTZq69+Lu/YjygwPDalNe1H7781hlijM9ABcZgwLfC6xQYEI/1UGB4tk+137575wJi6zFeUGB4BfAC4okK7Mz9sKbvVyElrof+en1KswD78MYgxnjK9Y1kLoTc57jKm1NgKPGgHLhWeVNVSOyUx1HekgIfVYl7R6YGVUh4CeX1AeZAfIQqfU8eLnJgjsVaOFm114atYTXNAZyC14f4KOPW8/9tUIWEL0VW0gq8c6QWaz15MNI7cq4KCdtTdWMAcyA+wtiF4yGuwKWEWboKiQLRmgUXSYAp8IYQax2/1si09v5GelemFDB2V7AjKm+LAmtWYgkumhRYemKpVcidw09ti1Gy1SqwRoi549Lj/21QhZSfTE2LUbq1KPDO40bhQhTgEVXIXQsXWv6fPZoP8K4Q9+SCDfD92+9c/MD2JSaQOlmx+2vp11QdV3j+ni0EuAbeVdfHSC6oz2ekd+TWKuQu+U+q6rij6vZQ4N3GrYYLVgi9WhVSq/JSvw/fTXlTAEtBrFV5W7koPZ9BFVJX1XFV5c0B3ArvTCVegYusAq9ahXQ7zCq+V9VxxPOPbL0UOFTi1eZ7Fhdm1RwIVUddyjtCgUcpsabqfHeAWyZLo/LWVB13UN5RCtxbiTVU51Uo8OzC1oycR+r5Z7YYwL0gll4fmqrz7vmXVuBZSjwz52l9/g8//r/9+cN7In0JgHvAK7U+NEcmZsSDaipgrFB1bIHXQSflV4e3FWLttQGjZacZAfFKVUdtypsDeFWId6gNGOmdeMTkaShcSFYdZyiv9ZIA94aXC/Eu1XlD3ZlXrkI6q+lrqDrmnr+H8nLnfBUFnjFes9MLI7kTj568Vb8y6Fl1HKG8NfCuosAjx2uF6ryRUt4ZXyG0KPHokElSWaSVtkVZqADPgNhfHzPHp+d4mB2qkBzlHbXz9hqHXorboryrwuv8ztV5o2WnoUBcspHV2R7jsKryUgCeAW+v8VqpNmB2qkLmwuaROU9PeKHA88drJS6M1E680uTNVN4e4fMI5W2BlwLwyHXQc3y+8OBDSZvBhanZYT73+KMXfvRXCP79qQWf2QpcOw6rK++q8K6gvCO4MDU7MRdg6Uny708pXEjsxDNqARqUlwrwyEJVj/FatTZganbiEODRk1dSYO3f941Q3FZlaVHgf/3naqq1RCg2VP71ja+e7UdPfPFkNSG0eA5MbVyAaxS0VoFn77ytk9VbSaSUxbUUJP4czQa2xiyQfr8G4BFpheHuxH7Y/PY/7p36XAWm5LAleP37r/J9X2vOs5rytgCgFeAQxBBkSYBzEFNFznDffbUX9C9OAVhSgWP3X0WZpOAdobzWesKoDeBUCByCnAO4dA/OuqCKnOHkQGHobD1FhakKysl9w/vXKJB/nZnvAvdUWonFvTPAJXBjINcCnLNqBeY8vK9+PoAlgGMQ+ufX5L4hwDVK5F9n1rvAUsrac5FzYYzN8Q7wxiCWAjg35iJ/kcNe6Innv3OGxv77oWe+duo7X1LgHIAUeEv3l1DgkW8icZ931kKvAThMc1ZSbQq4do2VzF6nB8DUDZClwG4i3AUdTA6eFMBUBaXmvg5eB7B/f65yhQo86l3gWUpau5g4MObmeDbAFHBjb1hRQJYGmDrmJiyT5wB28IQAUxTY31XCyS1BHMKbuj8nF47tciNeZlgR0t0B5oTK9thPX3/0bBSAfZAlox3K+BnqRX14YiFsDmIHYSkEzoXPVICpOWNsYUrBq/F7zxK8Yc0jdXxpjkcCXJPjOoDvf/ImG2AJkLljTgY4nJgwhE0BnII3dX5KgUN4UxsIN/cNd7me341qBTiE0V9Mr/zxg6s/fXDv5Clpjn+872OL1v98RHGqVYFbQa7ZAE0tvP7klG7CUdDwXeCU+sc2AL+YVao+c3Y5zRaDheK5MMaOj62RFMSxiKjmuVvgrc2BpSCm1JlYAKfgjQFIgbgEcOr+nA2kFKq1hnkaYazxlPkKj6du0jF4UxER9Xlbwa2pQkuDXMOI4Vy0BDAH3lQITFX/EGAqhDW73K6QUuAtbdg+hNRzYvdLRUS9FXcUwCWQOXUmtgLH4I1dPHaTnIrm1DN3XikCyEFcs8tJ2mw4qeFzbOxjY5yDN7VGfIgpEdEIxR0FcApkTp2IBHAK3hKAKRBrc2iJCKA1EtCinD3hzW24NWvEh78UEVHC5xtf+vzSZp8xF/HUMmJq4c3loOHk1obAOXipEYDELqdFOXvCm1tMtXWKmlw7FUZ//8m1zT4jB15Kncmeb9zFuHlwCkDqubHzUyF0SwTQUk0/ArSUHDg33zl4c5u0+zc1Iiop8CvPPbW0lRSYG2W6801pR07BlwKwpKDU86UiAF9ZaiIBwFvecLnQh4pPiYhKCvziM49fWO6Pz/nHU49rtZIC10SZFwrMhTcHYApC6oKgwFva3VMFE+4iW8GPaqU5y801F3rJiCgWQvsvZNh++HIG9ziJEJoKLyfKNLXwchWUuwH4E12jCFLKohVGaXhz48SNsqQjolgIfX4l8vZLJ4Cst+bA5B4nEUJz4aVEmSZXyJBS0BaAa0Pw0mDVXCfnNbfaDbcW+tL8cuchFULnwOQeRwm3cyF3LgfOiWYuoryWA3PgowCYCmN//PVHrm489sDJahSTujgo8FKvc9Tmz1f4G2Uta0QyIkqF0Llwlnuc63/vy2krXatmnZfWpamFlwNwWFAKAa6Bl6rgUpEAAH7g4lXHnlEadx5GhdAUgDlVaAmRMjVVSoqC1p4vGYLnJj32HGiftb9/dHX1xs27V7947f3TuPhjZH/mPk/53NhKREQxgFMhdKo4xT3OHetgffj5b53NB5hahZYSKVPzZX9JQVM+XBD+ouDCyw3hAfD1loPQejsvMSudlxrbXhFRLHQtNe5xYQhtwf33009fA5hShZYUqaEKnFoQDuzeIbxrqY1kd0Ud5Ws2x5YNddSLHBQFLlWhpUXKtOREUgu/Bl4uwD7EqU0EsNZ7/5cLTu8me5tj+FkIX+w8O1e580ohdA9L5cD3/vAgKYTuIVJkgH2ljIXAM4oqR89dZ8Ea8059fvrNx07/9jfG8LOYerrPQoBT55VC6F7vM7dUoXuscTbAs9XrqACvBGtKgS1oDrZw8Up/FtroELqmCt0F4NykrP61BnLXtRTYh+3n333ybD0+C21mCE2tQncBmDpJABiwchTY/twPcf3PwvC35jOE0J+Nu+FM0qwWVqtjObimIpR2WCkKPDqE/so3nr16+Tevne0HP/mZ+M8oAOfOba0zxcbdcCdrNsAr5OGAtqzAEirLUWALjQWl1NxxvpV+ZhvluNzPTuH1q++dLbY+Sus7Nu6GO1logHXldfHOP/+bNddKwIXXvPHsc2RLARxe04LcOu4qFFj7G01H8rmoqMdnFGhzIFM3Ag7AqWghvKavyLXjDQUGrGJ+5WbfBNRgXRUY0MJrj8y0gNxFgQEr/C6b+y6KfHgFBnzHg9ffrLUrsjkSvIDteOHz7uNvdg6fAdexFPiI47+FAmsa9F++fuuaQYEB6aEUWBOcNXZkJQaUHb8HBqTysO6oyPALKnBPiFcepJ6gAuK76tOf2fNoeuZAu08O4D02nCukRwaTtZ4Bqv0iql7zazBpgBebtN4Iy2DSbiF8xuYMBcbkAV7MNxR4W2UFvJjvQyjwEWAFvJjvLRT4iJN3ZHgx37fW/B4Yk4eqM+Z7o++BMVHHghdzqVSBMSHHhBfzt0669D+KxGQtC9f4bwAAAABJRU5ErkJggg==" style="image-rendering:pixelated"/>
+</g>
+<g>
+    <rect class="gl1" x="22" y="138" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="74" y="134" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="83" y="143" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="42" y="140" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="135" y="127" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="223" y="130" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="44" y="135" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="156" y="136" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="171" y="132" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="93" y="132" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="201" y="141" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="106" y="144" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="160" y="140" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="139" y="125" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="31" y="125" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="33" y="141" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="54" y="139" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="173" y="124" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="34" y="129" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="97" y="135" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="56" y="131" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl1" x="80" y="137" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl2" x="168" y="127" width="1" height="1" fill="#ffffff"/>
+    <rect class="gl3" x="24" y="129" width="1" height="1" fill="#ffffff"/>
+</g>
+  <g class="smoke-group">
+    <g class="sm sm1" style="transform-origin:207px 91px">
+      <rect x="206" y="88" width="3" height="2" fill="#ffffff"/>
+      <rect x="207" y="87" width="2" height="1" fill="#dbeafe"/>
+    </g>
+    <g class="sm sm2" style="transform-origin:207px 91px">
+      <rect x="207" y="87" width="4" height="2" fill="#ffffff"/>
+      <rect x="208" y="86" width="2" height="1" fill="#dbeafe"/>
+    </g>
+    <g class="sm sm3" style="transform-origin:207px 91px">
+      <rect x="206" y="88" width="3" height="2" fill="#ffffff"/>
+      <rect x="208" y="87" width="3" height="1" fill="#dbeafe"/>
+    </g>
+    <g class="sm sm4" style="transform-origin:207px 91px">
+      <rect x="207" y="87" width="4" height="2" fill="#dbeafe"/>
+      <rect x="208" y="86" width="2" height="1" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>

@@ -21,11 +21,14 @@ export const load: PageServerLoad = async ({ locals, setHeaders }) => {
         const itemsSnapshot = await firestoreAdmin.collection('shop_items').orderBy('price', 'asc').get();
         const docs = itemsSnapshot.docs.map(doc => ({ id: doc.id, data: doc.data() }));
 
-        // Только на дев-сервере с подменой даты: товары сезона, которых ещё нет в базе.
+        // Только на дев-сервере: товары сезона из локального каталога, которых ещё нет
+        // в базе (или у которых в базе ещё не проставлено окно available_from).
         const preview = await previewShopItems();
         if (preview.size > 0) {
             for (const [id, data] of preview) {
-                if (!docs.some(doc => doc.id === id)) docs.push({ id, data });
+                const idx = docs.findIndex(doc => doc.id === id);
+                if (idx === -1) docs.push({ id, data });
+                else if (docs[idx].data.available_from === undefined) docs[idx] = { id, data };
             }
             docs.sort((a, b) => (a.data.price ?? 0) - (b.data.price ?? 0));
         }

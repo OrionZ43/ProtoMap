@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs>
+        <linearGradient id="cryoRing" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.42" stop-color="#38bdf8"/>
+            <stop offset="0.82" stop-color="#0284c7"/>
+            <stop offset="1" stop-color="#e0f2fe"/>
+        </linearGradient>
+        <linearGradient id="iceSheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.92"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="cryoVaporBlur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.8"/>
+        </filter>
+        <clipPath id="cryoIceClip">
+            <path d="M100,44.5 A55.5,55.5 0 1,1 99.9,44.5 Z M100,50.8 A49.2,49.2 0 1,0 100.1,50.8 Z" fill-rule="evenodd"/>
+            <path d="M49.2,122.5 Q50.19,127.17 51,131 Q51.86,126.92 52.8,122.5 Z"/><path d="M55.7,134.5 Q56.97,141.65 58,147.5 Q59.1,141.26 60.3,134.5 Z"/><path d="M64.9,142.8 Q66.06,148.03 67,152.3 Q68.01,147.74 69.1,142.8 Z"/><path d="M73.4,147.8 Q74.83,155.78 76,162.3 Q77.25,155.34 78.6,147.8 Z"/><path d="M82.2,150.5 Q83.47,156.28 84.5,161 Q85.6,155.96 86.8,150.5 Z"/><path d="M89,152.1 Q90.65,161.17 92,168.6 Q93.44,160.68 95,152.1 Z"/><path d="M96.4,152.8 Q98.38,164.9 100,174.8 Q101.73,164.24 103.6,152.8 Z"/><path d="M105.1,152.1 Q106.69,160.35 108,167.1 Q109.39,159.9 110.9,152.1 Z"/><path d="M113.3,150.5 Q114.51,156 115.5,160.5 Q116.56,155.7 117.7,150.5 Z"/><path d="M121.4,147.8 Q122.83,155.23 124,161.3 Q125.25,154.82 126.6,147.8 Z"/><path d="M131,142.8 Q132.1,147.75 133,151.8 Q133.96,147.48 135,142.8 Z"/><path d="M139.7,134.5 Q140.97,141.38 142,147 Q143.1,141 144.3,134.5 Z"/><path d="M147.2,122.5 Q148.19,126.9 149,130.5 Q149.86,126.66 150.8,122.5 Z"/>
+        </clipPath>
+    </defs>
+    <circle cx="100" cy="100" r="53" fill="none" stroke="#00f0ff" stroke-opacity=".28" stroke-width="8"/>
+    <circle cx="100" cy="100" r="50.5" fill="none" stroke="#e0f2fe" stroke-opacity=".75" stroke-width="1.2"/>
+    <circle cx="100" cy="100" r="53" fill="none" stroke="url(#cryoRing)" stroke-width="3.6"/>
+    <path d="M58,66 A54.6,54.6 0 0,1 142,66 Q128,53.5 114,49.5 Q100,46.4 86,49.5 Q72,53.5 58,66 Z" fill="#e0f2fe" opacity="0.74"/>
+    <g>
+        <path d="M49.2,122.5 Q50.19,127.17 51,131 Q51.86,126.92 52.8,122.5 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M49.2,122.5 Q50.19,127.17 51,131 L50.85,122.5 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="50.24" y1="123.5" x2="50.9" y2="129.3" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M55.7,134.5 Q56.97,141.65 58,147.5 Q59.1,141.26 60.3,134.5 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M55.7,134.5 Q56.97,141.65 58,147.5 L57.85,134.5 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="57.03" y1="135.5" x2="57.9" y2="144.9" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M64.9,142.8 Q66.06,148.03 67,152.3 Q68.01,147.74 69.1,142.8 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M64.9,142.8 Q66.06,148.03 67,152.3 L66.85,142.8 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="66.12" y1="143.8" x2="66.9" y2="150.4" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M73.4,147.8 Q74.83,155.78 76,162.3 Q77.25,155.34 78.6,147.8 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M73.4,147.8 Q74.83,155.78 76,162.3 L75.85,147.8 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="74.91" y1="148.8" x2="75.9" y2="159.4" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M82.2,150.5 Q83.47,156.28 84.5,161 Q85.6,155.96 86.8,150.5 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M82.2,150.5 Q83.47,156.28 84.5,161 L84.35,150.5 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="83.53" y1="151.5" x2="84.4" y2="158.9" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M89,152.1 Q90.65,161.17 92,168.6 Q93.44,160.68 95,152.1 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M89,152.1 Q90.65,161.17 92,168.6 L91.85,152.1 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="90.74" y1="153.1" x2="91.9" y2="165.3" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M96.4,152.8 Q98.38,164.9 100,174.8 Q101.73,164.24 103.6,152.8 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M96.4,152.8 Q98.38,164.9 100,174.8 L99.85,152.8 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="98.49" y1="153.8" x2="99.9" y2="170.4" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M105.1,152.1 Q106.69,160.35 108,167.1 Q109.39,159.9 110.9,152.1 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M105.1,152.1 Q106.69,160.35 108,167.1 L107.85,152.1 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="106.78" y1="153.1" x2="107.9" y2="164.1" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M113.3,150.5 Q114.51,156 115.5,160.5 Q116.56,155.7 117.7,150.5 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M113.3,150.5 Q114.51,156 115.5,160.5 L115.35,150.5 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="114.58" y1="151.5" x2="115.4" y2="158.5" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M121.4,147.8 Q122.83,155.23 124,161.3 Q125.25,154.82 126.6,147.8 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M121.4,147.8 Q122.83,155.23 124,161.3 L123.85,147.8 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="122.91" y1="148.8" x2="123.9" y2="158.6" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M131,142.8 Q132.1,147.75 133,151.8 Q133.96,147.48 135,142.8 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M131,142.8 Q132.1,147.75 133,151.8 L132.85,142.8 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="132.16" y1="143.8" x2="132.9" y2="150" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M139.7,134.5 Q140.97,141.38 142,147 Q143.1,141 144.3,134.5 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M139.7,134.5 Q140.97,141.38 142,147 L141.85,134.5 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="141.03" y1="135.5" x2="141.9" y2="144.5" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <g>
+        <path d="M147.2,122.5 Q148.19,126.9 149,130.5 Q149.86,126.66 150.8,122.5 Z" fill="#38bdf8" fill-opacity="0.84"/>
+        <path d="M147.2,122.5 Q148.19,126.9 149,130.5 L148.85,122.5 Z" fill="#f0f9ff" fill-opacity="0.95"/>
+        <line x1="148.24" y1="123.5" x2="148.9" y2="128.9" stroke="#fff" stroke-width="0.6" stroke-opacity="0.9"/>
+    </g>
+    <path d="M54,131 Q78,154.8 100,154.8 Q122,154.8 146,131 Q122,151.4 100,151.4 Q78,151.4 54,131 Z" fill="#f0f9ff" opacity="0.94"/>
+    <!-- 1. Клубы холодного крио-пара, мягко стекающие вниз из-под сосулек -->
+           <g filter="url(#cryoVaporBlur)">
+               <ellipse cx="86" cy="162" rx="18" ry="5.5" fill="#7dd3fc" opacity="0">
+                   <animate attributeName="opacity" values="0;0.52;0.38;0" keyTimes="0;0.3;0.7;1" dur="4.2s" repeatCount="indefinite"/>
+                   <animateTransform attributeName="transform" type="translate" values="0 0;-10 13;-16 20" keyTimes="0;0.6;1" dur="4.2s" repeatCount="indefinite"/>
+               </ellipse>
+               <ellipse cx="114" cy="162" rx="19" ry="5.5" fill="#bae6fd" opacity="0">
+                   <animate attributeName="opacity" values="0;0.48;0.34;0" keyTimes="0;0.32;0.72;1" dur="4.8s" begin="2.0s" repeatCount="indefinite"/>
+                   <animateTransform attributeName="transform" type="translate" values="0 0;11 14;17 21" keyTimes="0;0.6;1" dur="4.8s" begin="2.0s" repeatCount="indefinite"/>
+               </ellipse>
+           </g>
+
+           <!-- 2. Капли талой крио-жидкости, набухающие и срывающиеся с сосулек -->
+           <g>
+               <ellipse cx="100" cy="175.4" rx="1.5" ry="2.2" fill="#e0f2fe">
+                   <animate attributeName="rx" values="0.4;1.65;1.35;0.7;0.4" keyTimes="0;0.42;0.5;0.78;1" dur="3.1s" repeatCount="indefinite"/>
+                   <animate attributeName="ry" values="0.5;2.3;2.6;1.2;0.5" keyTimes="0;0.42;0.5;0.78;1" dur="3.1s" repeatCount="indefinite"/>
+                   <animate attributeName="opacity" values="0;0.95;1;0;0" keyTimes="0;0.35;0.52;0.78;1" dur="3.1s" repeatCount="indefinite"/>
+                   <animateTransform attributeName="transform" type="translate" values="0 0;0 0.8;0 17;0 17" keyTimes="0;0.45;0.78;1" dur="3.1s" repeatCount="indefinite"/>
+               </ellipse>
+               <ellipse cx="76" cy="162.8" rx="1.2" ry="1.8" fill="#bae6fd">
+                   <animate attributeName="opacity" values="0;0.9;0.95;0;0" keyTimes="0;0.38;0.52;0.78;1" dur="4.3s" begin="1.6s" repeatCount="indefinite"/>
+                   <animateTransform attributeName="transform" type="translate" values="0 0;0 0.6;0 14;0 14" keyTimes="0;0.46;0.78;1" dur="4.3s" begin="1.6s" repeatCount="indefinite"/>
+               </ellipse>
+           </g>
+
+           <!-- 3. Скользящий зеркальный блик по ледяному ободу и сосулькам -->
+           <g clip-path="url(#cryoIceClip)">
+               <rect x="-40" y="30" width="26" height="155" fill="url(#iceSheen)" transform="rotate(24 100 100)">
+                   <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;265 0;265 0" keyTimes="0;0.46;1" dur="3.8s" repeatCount="indefinite"/>
+               </rect>
+           </g>
+
+           <!-- 4. Алмазные вспышки граней льда и вращающиеся снежинки по бокам -->
+           <g>
+               <g>
+                   <animateTransform attributeName="transform" type="rotate" from="0 43 106" to="360 43 106" dur="14s" repeatCount="indefinite"/>
+                   <g ><path d="M43,106L47,106M45.24,106L46.15,104.99M45.24,106L46.15,107.01M43,106L45,109.46M44.12,107.94L45.45,108.22M44.12,107.94L43.7,109.23M43,106L41,109.46M41.88,107.94L42.3,109.23M41.88,107.94L40.55,108.22M43,106L39,106M40.76,106L39.85,107.01M40.76,106L39.85,104.99M43,106L41,102.54M41.88,104.06L40.55,103.78M41.88,104.06L42.3,102.77M43,106L45,102.54M44.12,104.06L43.7,102.77M44.12,104.06L45.45,103.78" stroke="#e0f2fe" stroke-width="0.9" stroke-linecap="round" fill="none"/><circle cx="43" cy="106" r="0.77" fill="#e0f2fe"/></g>
+               </g>
+               <g>
+                   <animateTransform attributeName="transform" type="rotate" from="360 157 106" to="0 157 106" dur="14s" repeatCount="indefinite"/>
+                   <g ><path d="M157,106L161,106M159.24,106L160.15,104.99M159.24,106L160.15,107.01M157,106L159,109.46M158.12,107.94L159.45,108.22M158.12,107.94L157.7,109.23M157,106L155,109.46M155.88,107.94L156.3,109.23M155.88,107.94L154.55,108.22M157,106L153,106M154.76,106L153.85,107.01M154.76,106L153.85,104.99M157,106L155,102.54M155.88,104.06L154.55,103.78M155.88,104.06L156.3,102.77M157,106L159,102.54M158.12,104.06L157.7,102.77M158.12,104.06L159.45,103.78" stroke="#bae6fd" stroke-width="0.9" stroke-linecap="round" fill="none"/><circle cx="157" cy="106" r="0.77" fill="#bae6fd"/></g>
+               </g>
+               <g>
+                   <animate attributeName="opacity" values="0.15;1;0.15" dur="2.1s" repeatCount="indefinite"/>
+                   <polygon points="76,54 72.67,54.67 72,58 71.33,54.67 68,54 71.33,53.33 72,50 72.67,53.33" fill="#ffffff" />
+                   <polygon points="127.6,161 124.64,161.64 124,164.6 123.36,161.64 120.4,161 123.36,160.36 124,157.4 124.64,160.36" fill="#e0f2fe" />
+               </g>
+               <g>
+                   <animate attributeName="opacity" values="1;0.15;1" dur="2.7s" repeatCount="indefinite"/>
+                   <polygon points="134.8,56 131.64,56.64 131,59.8 130.36,56.64 127.2,56 130.36,55.36 131,52.2 131.64,55.36" fill="#ffffff" />
+                   <polygon points="87.5,163 84.6,163.6 84,166.5 83.4,163.6 80.5,163 83.4,162.4 84,159.5 84.6,162.4" fill="#bae6fd" />
+               </g>
+           </g>
+</svg>

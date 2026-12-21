@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" shape-rendering="crispEdges">
+<style>
+  .lg0 { animation: lg 1.8s steps(2) infinite 0.0s; }
+  .lg1 { animation: lg 1.8s steps(2) infinite 0.6s; }
+  .lg2 { animation: lg 1.8s steps(2) infinite 1.2s; }
+  @keyframes lg { 0% { opacity: 1; } 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<g>
+  <image x="0" y="0" width="96" height="96" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFFklEQVR42u1cO24UQRB1ZpJNLJFgx04IiEjIkHwCcwhiX4FbkJMTEHEFxBG4AylCgkW9clnPb1/1NLCzUzVbJbVmd6cx0/Wqqus3fXZWVFRUVFRUVFRUVFRUVFRUVFRUVFQUlJ5cXG7bKE4sxPxnt693o0A4orTbePHudsf8dm3DAwH/TXHxP5j/5tPb3TCmm/TbaPeQycb09rvNZxALlEFJRQCMoagBdjUQeD6CwKNAAHuOTPSYj5qgtMAban7PdJ0k85UkewAgU9ucXx8+ducqDTh5ANCTUSCMMPPi1cvt56ur7febm0dA8N9Ds1UA3DPfs+UKBJvLICDTEQhkus1tYLXr5vr5HgAntUGrTdUYYkxqV/uMEmsg2GdkOg5P8tvfbAC0K5o79TyrBWF0Y0UwPBCQ6chcno8gtDlteKYOY4tVgqAA8Px70wQPBM+/x/1FaYCZoZE9ZnVAeBqg7HaPwVOM4b2ANYBBNUB4z7BrShA8pvW8HJbsQ/z/SgOUZimNSRu0mQQqBqP3ouYcerFKCMwMcU4JXdm0LisnzNh2K9/92N6HbdzI5F5MkQ4AT609330JNWcGR3mug0a5vcg1QvBjz+o9V1rz46UA2FVc2s1DJvP+oHJTocHwNtWeOYqkseYhoZuq3OWwIIz6+BEXYZI/AkBYEEZ8/DnczDlA4DghTa5oBITIdtRAGAnS0mgBp56jexUciHk5qhRaoPL+WQBgiVdpilBr8XI9oR96QAtM4s095Szt4utRjDfJ5yJLlqAG0yMqixqK+SrgQinBkQkAlHzPOwoDANpMfMisKV0VnLF3FGI9KnXL9dyMCS0OzDA9EWo9SgNUTXYNAGBKPRQAXNbj79GDrxEAUKgwQRcq+6n6eNagAbinhVuX8vuXrHTN5QmpglKI/U0BoEp7mQHAfS3k2hAEr7SXKQbwPDxvbWH2AvVgWGXKDkC0cqoLArYLYiSZFQCM4rkVMtS6OAvKOZSMAGBXNbqk+D2MCeLWPnbhsqUiOBBTI4RgMfOxDz9jLqjHfE5FhwHAy4ZmbO/z8kDskoZxQVUOSLWUZynEqBwQryNcJUy9BKdekshQjlTmJkU3hMqCqn7/LK5nqswua4F68yVDVUylH1ADwnfGcTeZ94ZK5OYs78Xu8CD0XsrgN1QigsDmRzVnhTelU2+3c201UoOuaiJgFzRFUKneCVOpiQjqjMnCkeArXU7LAPCYv6Q0jaYbIpvNv9rUVDVpKRB6zMfnTA0ASn/vYI1j51RU2yG6muo50wJgaYnewRroIc1d7FBuplfzzV7Re7TY3sEaykXFVpA5Xtr2fP3wVa9/9auZ6V6k7LUBTu0TU0caqBYT5eev7sgaLOFxc5M6JMNrhpo6O2IKTK/Hk9MMqz3IiU3AVKCmNOBBes83uyHn3d8bAaGX5z9bI/EBfdjKYlrAB2rspQHON9tv19fbH3d3+yCcb3a/t/sjICjmr/40RW9zQ+1QZgiZ//vLl91AEIz5dg9BwCKRB0i29xdmdVk9yTQAcDyYHOeed37cKqLcYwRHj+oL90x+f3m5B8DPr0/3QDAAePNWmlBniE6kgh+OKQOJb6OB0ZjfRvuM97wq1lIReGoN4GIISr4N+22kG6POkB7coDlNYMw3M2NSz2Yp9XFjUUFp3xXzzQVlEErCZyDciNvnMyykAwh2r2hm5u9F2gXCvADYOMS8oqKioqKioqKioqKioqKioqKiohOjP/npz6DKlXvnAAAAAElFTkSuQmCC" style="image-rendering:pixelated"/>
+</g>
+<g class="lg0">
+    <rect x="36" y="22" width="3" height="1" fill="#facc15" opacity="0.8"/>
+    <rect x="37" y="21" width="1" height="3" fill="#facc15" opacity="0.8"/>
+    <rect x="37" y="22" width="1" height="1" fill="#fffbeb"/>
+    <rect x="74" y="58" width="3" height="1" fill="#facc15" opacity="0.8"/>
+    <rect x="75" y="57" width="1" height="3" fill="#facc15" opacity="0.8"/>
+    <rect x="75" y="58" width="1" height="1" fill="#fffbeb"/>
+    <rect x="20" y="58" width="3" height="1" fill="#facc15" opacity="0.8"/>
+    <rect x="21" y="57" width="1" height="3" fill="#facc15" opacity="0.8"/>
+    <rect x="21" y="58" width="1" height="1" fill="#fffbeb"/>
+</g>
+<g class="lg1">
+    <rect x="58" y="22" width="3" height="1" fill="#fb7185" opacity="0.8"/>
+    <rect x="59" y="21" width="1" height="3" fill="#fb7185" opacity="0.8"/>
+    <rect x="59" y="22" width="1" height="1" fill="#ffe4e6"/>
+    <rect x="60" y="73" width="3" height="1" fill="#fb7185" opacity="0.8"/>
+    <rect x="61" y="72" width="1" height="3" fill="#fb7185" opacity="0.8"/>
+    <rect x="61" y="73" width="1" height="1" fill="#ffe4e6"/>
+    <rect x="21" y="37" width="3" height="1" fill="#fb7185" opacity="0.8"/>
+    <rect x="22" y="36" width="1" height="3" fill="#fb7185" opacity="0.8"/>
+    <rect x="22" y="37" width="1" height="1" fill="#ffe4e6"/>
+</g>
+<g class="lg2">
+    <rect x="73" y="37" width="3" height="1" fill="#38bdf8" opacity="0.8"/>
+    <rect x="74" y="36" width="1" height="3" fill="#38bdf8" opacity="0.8"/>
+    <rect x="74" y="37" width="1" height="1" fill="#e0f2fe"/>
+    <rect x="34" y="73" width="3" height="1" fill="#38bdf8" opacity="0.8"/>
+    <rect x="35" y="72" width="1" height="3" fill="#38bdf8" opacity="0.8"/>
+    <rect x="35" y="73" width="1" height="1" fill="#e0f2fe"/>
+</g>
+</svg>

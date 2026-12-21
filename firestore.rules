@@ -1003,5 +1003,32 @@ service cloud.firestore {
       allow read:  if isAuthenticated();
       allow write: if false;
     }
+
+    // =========================================================
+    // 🎄 РАЗДЕЛ 14: НОВОГОДНЯЯ ЁЛКА 2027
+    // =========================================================
+    // Публичное чтение для гостей и авторизованных пользователей на /newyear
+    // (документ содержит только публичные поля отображения: uid, username,
+    // avatar_url, equipped_frame, skin, x, y, wish, createdAt, updatedAt).
+    // Пишет ТОЛЬКО сервер (placeTreeOrnament и removeTreeOrnament через Admin SDK).
+
+    match /newyear_tree_2027/{uid} {
+      allow read:  if true;
+      allow write: if false;
+    }
+
+    // =========================================================
+    // 🎁 РАЗДЕЛ 14.1: АДВЕНТ-КАЛЕНДАРЬ 2026 И КЕЙСЫ ИГРУШЕК
+    // =========================================================
+    // Персональное состояние адвент-календаря (забранные дни, токены кейсов,
+    // открытые скины игрушек для /newyear).
+    // Читает только владелец своего документа (листинг коллекции запрещён).
+    // Пишет ТОЛЬКО сервер (claimAdventDay и openOrnamentCase через Admin SDK).
+
+    match /advent_2026/{uid} {
+      allow get:   if isOwner(uid);
+      allow list:  if false;
+      allow write: if false;
+    }
   }
 }
