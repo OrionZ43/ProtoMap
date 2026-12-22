@@ -4,6 +4,7 @@
     import { t } from 'svelte-i18n';
     import PixelOrnamentIcon from './PixelOrnamentIcon.svelte';
     import PixelUiIcon from './PixelUiIcon.svelte';
+    import { portal } from './portal';
     import { playDropWin, playRouletteTick } from './pixelSfx';
     import {
         CASE_ORNAMENT_SKINS,
@@ -157,7 +158,7 @@
 
 {#if open}
     <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-    <div class="case-backdrop" transition:fade={{ duration: 150 }} on:click={handleClose}>
+    <div class="case-backdrop" use:portal transition:fade={{ duration: 150 }} on:click={handleClose}>
         <div
             class="workshop-cabinet"
             transition:scale={{ duration: 170, start: 0.94 }}
@@ -320,19 +321,23 @@
     .case-backdrop {
         position: fixed;
         inset: 0;
-        z-index: 80;
-        background: rgba(5, 7, 14, 0.82);
+        z-index: 1210;
+        background: rgba(5, 7, 14, 0.84);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 1rem;
+        padding: 12px;
         font-family: 'PixCyrillic', monospace;
+        box-sizing: border-box;
     }
 
     /* Уютная 16-bit деревянная новогодняя шкатулка с золотой окантовкой */
     .workshop-cabinet {
         position: relative;
         width: min(690px, 100%);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         background: #23141c;
         border: 4px solid #6b3b22;
         box-shadow:
@@ -384,8 +389,8 @@
     .cabinet-title-row h2 {
         margin: 0;
         font-size: 24px;
-        color: #fef08a;
-        text-shadow: 2px 2px 0 #26120b;
+        color: #fef08a !important;
+        text-shadow: 2px 2px 0 #26120b !important;
         letter-spacing: 0.03em;
     }
 
@@ -711,5 +716,47 @@
         text-align: center;
         font-size: 14px;
         color: #d6b8a8;
+    }
+
+    @media (max-width: 560px) {
+        .cabinet-head {
+            padding: 8px 12px;
+        }
+        .cabinet-title-row h2 {
+            font-size: 19px;
+        }
+        .cabinet-body {
+            padding: 12px;
+        }
+        .roulette-frame {
+            margin-bottom: 12px;
+        }
+        .reveal-panel {
+            padding: 10px 12px;
+            gap: 12px;
+        }
+        .reveal-showcase {
+            width: 68px;
+            height: 72px;
+        }
+        .reveal-name {
+            font-size: 20px;
+        }
+        .cab-btn.big {
+            width: 100%;
+            padding: 10px 16px;
+            font-size: 18px;
+        }
+        .contents-section {
+            margin-top: 12px;
+            padding-top: 10px;
+        }
+        .odds-strip {
+            gap: 4px 10px;
+            font-size: 13px;
+        }
+        .mini-pool-grid {
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+        }
     }
 </style>

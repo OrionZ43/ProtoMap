@@ -262,6 +262,7 @@
     });
 </script>
 
+<div class="underground-brick-fill" aria-hidden="true"></div>
 <canvas
     bind:this={canvasEl}
     width={UG_W}
@@ -271,6 +272,30 @@
 ></canvas>
 
 <style>
+    .underground-brick-fill {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-color: #131b2e;
+        background-image:
+            linear-gradient(180deg, transparent 0%, rgba(7, 11, 20, 0.35) 100%),
+            repeating-linear-gradient(
+                0deg,
+                #0d1220 0px,
+                #0d1220 2px,
+                transparent 2px,
+                transparent 24px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                #0d1220 0px,
+                #0d1220 2px,
+                transparent 2px,
+                transparent 56px
+            );
+    }
+
     .underground-canvas {
         position: absolute;
         inset: 0;
@@ -282,5 +307,14 @@
         image-rendering: crisp-edges;
         pointer-events: none;
         z-index: 0;
+    }
+
+    @media (max-width: 760px) {
+        .underground-canvas {
+            height: 360px;
+            bottom: auto;
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+        }
     }
 </style>

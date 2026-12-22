@@ -372,9 +372,18 @@
         100% { height: 5px; }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
         .radio-vol {
             display: none;
+        }
+        .radio-play-btn {
+            font-size: 14px;
+            padding: 2px 5px;
+            gap: 5px;
+        }
+        .radio-next-btn {
+            width: 22px;
+            height: 22px;
         }
     }
 </style>

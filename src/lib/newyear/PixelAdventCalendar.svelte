@@ -183,8 +183,8 @@
     .vault-title {
         margin: 0;
         font-size: clamp(22px, 3vw, 30px);
-        color: #fef08a;
-        text-shadow: 2px 2px 0 #050912;
+        color: #fef08a !important;
+        text-shadow: 2px 2px 0 #050912 !important;
         letter-spacing: 0.03em;
         line-height: 1.05;
     }
@@ -398,5 +398,46 @@
         gap: 5px;
         color: #64748b;
         font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .advent-vault {
+            padding: 3rem 0.75rem 6.25rem;
+        }
+        .vault-header {
+            padding: 10px 12px;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        .vault-title {
+            font-size: 20px;
+        }
+        .vault-dates {
+            font-size: 14px;
+            padding: 2px 6px;
+        }
+        .stat-box,
+        .vault-case-btn {
+            font-size: 15px;
+            padding: 5px 10px;
+        }
+        .doors-grid {
+            gap: 10px;
+        }
+        .advent-door {
+            min-height: 152px;
+            padding: 10px 8px;
+            gap: 6px;
+        }
+        .door-day {
+            font-size: 18px;
+        }
+        .reward-line {
+            font-size: 14px;
+        }
+        .badge-claim {
+            font-size: 15px;
+            padding: 4px 6px;
+        }
     }
 </style>

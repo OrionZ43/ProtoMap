@@ -3,6 +3,7 @@
     import { t } from 'svelte-i18n';
     import PixelOrnamentIcon from './PixelOrnamentIcon.svelte';
     import PixelUiIcon from './PixelUiIcon.svelte';
+    import { portal } from './portal';
     import { PIXEL_ORNAMENT_SPRITES, SPRITE_H, SPRITE_W } from './pixelSprites';
     import {
         buildUnifiedPixelScene,
@@ -49,6 +50,7 @@
     // Точные размеры фрейма сцены (сохраняет 1:1 квадратные пиксели без искажений на любом экране!)
     let frameW = 1440;
     let frameH = 720;
+    let isCompactViewport = false;
 
     $: selectedOrnament = selectedUid
         ? ornaments.find((o) => o.uid === selectedUid) ?? null
@@ -58,11 +60,12 @@
         if (!viewportEl) return;
         const cw = viewportEl.clientWidth || 1440;
         const ch = viewportEl.clientHeight || 820;
+        isCompactViewport = window.innerWidth <= 780;
 
-        if (cw < 680) {
-            // На мобильных фокусируем камеру на центре (большая ёлка + подарки),
-            // сохраняя идеально квадратные пиксели без пустой чёрной полосы сверху
-            const scale = Math.min(cw / 196, ch / SCENE_H);
+        if (cw < 760) {
+            // На мобильных фокусируем камеру строго на ёлке + подарках (212px ширины кроны с полями),
+            // сохраняя квадратные пиксели и оставляя всю ёлку от звезды до подарков полностью видимой
+            const scale = Math.min(cw / 206, ch / SCENE_H);
             frameW = Math.round(SCENE_W * scale);
             frameH = Math.round(SCENE_H * scale);
         } else {
@@ -343,6 +346,25 @@
         };
     });
 
+    function findNearestOrnament(px: number, py: number, maxDist: number): TreeOrnament | null {
+        let best: TreeOrnament | null = null;
+        let bestDistSq = maxDist * maxDist;
+        for (const orn of ornaments) {
+            if (placingMode && orn.uid === myUid) continue;
+            const { gx, gy } = ornPctToSceneGrid(orn.x, orn.y);
+            // Центр спрайта игрушки немного ниже точки крючка (gy - 4 + SPRITE_H / 2 ≈ gy + 3.5)
+            const cy = gy + 3.5;
+            const dx = px - gx;
+            const dy = py - cy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 <= bestDistSq) {
+                bestDistSq = d2;
+                best = orn;
+            }
+        }
+        return best;
+    }
+
     function handleCanvasClick(event: MouseEvent) {
         if (!canvasEl) return;
         const rect = canvasEl.getBoundingClientRect();
@@ -355,6 +377,15 @@
             return;
         }
 
+        // Щедрый радиус тапа по ближайшей игрушке (особенно важно на сенсорных экранах,
+        // где палец может лечь на пару пикселей мимо 13x15 спрайта!)
+        const hitRadius = isCompactViewport ? 16 : 11;
+        const nearest = findNearestOrnament(px, py, hitRadius);
+        if (nearest) {
+            dispatch('select', selectedUid === nearest.uid ? null : nearest);
+            return;
+        }
+
         if (selectedUid) {
             dispatch('select', null);
         }
@@ -364,6 +395,18 @@
         if (placingMode) return;
         event.stopPropagation();
         dispatch('select', selectedUid === ornament.uid ? null : ornament);
+    }
+
+    function handleOrnamentPointerEnter(event: PointerEvent, uid: string) {
+        if (event.pointerType === 'mouse') {
+            hoveredUid = uid;
+        }
+    }
+
+    function handleOrnamentPointerLeave(event: PointerEvent, uid: string) {
+        if (event.pointerType === 'mouse' && hoveredUid === uid) {
+            hoveredUid = null;
+        }
     }
 
     function getAvatar(ornament: TreeOrnament): string {
@@ -424,11 +467,12 @@
                     <button
                         type="button"
                         class="orn-hitbox"
+                        class:is-selected={isSelected}
                         style={hitboxStyle(ornament.x, ornament.y)}
                         aria-label="Игрушка {ornament.username}"
                         on:click={(e) => handleOrnamentClick(e, ornament)}
-                        on:mouseenter={() => { hoveredUid = ornament.uid; }}
-                        on:mouseleave={() => { if (hoveredUid === ornament.uid) hoveredUid = null; }}
+                        on:pointerenter={(e) => handleOrnamentPointerEnter(e, ornament.uid)}
+                        on:pointerleave={(e) => handleOrnamentPointerLeave(e, ornament.uid)}
                     >
                         {#if showLabels || isHovered || isSelected}
                             <span
@@ -444,8 +488,8 @@
             {/each}
         </div>
 
-        <!-- 16-bit RPG диалоговая карточка выбранной игрушки -->
-        {#if selectedOrnament && !placingMode}
+        <!-- 16-bit RPG диалоговая карточка выбранной игрушки (десктоп — рядом с веткой) -->
+        {#if selectedOrnament && !placingMode && !isCompactViewport}
             <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
             <div
                 class="orn-popup side-{popSide}"
@@ -544,6 +588,102 @@
     </div>
 </div>
 
+<!-- На мобильных карточка игрушки порталится прямо в document.body поверх календаря и кнопки чата -->
+{#if selectedOrnament && !placingMode && isCompactViewport}
+    <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+    <div class="orn-mobile-backdrop" use:portal on:click={() => dispatch('select', null)}>
+        <div class="orn-popup mobile-sheet" on:click|stopPropagation>
+            <span class="corner-pip tl" aria-hidden="true"></span>
+            <span class="corner-pip tr" aria-hidden="true"></span>
+            <span class="corner-pip bl" aria-hidden="true"></span>
+            <span class="corner-pip br" aria-hidden="true"></span>
+
+            <button
+                type="button"
+                class="orn-pop-close"
+                aria-label={$t('modal.close')}
+                on:click={() => dispatch('select', null)}
+            >
+                <PixelUiIcon name="close" size={12} />
+            </button>
+
+            <div class="pop-header">
+                <a href="/u/{selectedOrnament.uid}" class="orn-pop-avatar-link">
+                    <div class="avatar-wrapper orn-pop-frame {selectedOrnament.equipped_frame || ''}">
+                        <img
+                            src={getAvatar(selectedOrnament)}
+                            alt={selectedOrnament.username}
+                            class="orn-pop-avatar"
+                        />
+                    </div>
+                </a>
+                <div class="orn-pop-title-col">
+                    <a href="/u/{selectedOrnament.uid}" class="pop-username">
+                        {selectedOrnament.username}
+                    </a>
+                    <div class="orn-pop-skin">
+                        <PixelOrnamentIcon skin={selectedOrnament.skin} size={18} />
+                        <span>{$t(selectedMeta?.i18nKey ?? 'newyear_tree.skins.ball_ruby')}</span>
+                    </div>
+                    <div class="orn-pop-meta-row">
+                        <span
+                            class="rarity-tag"
+                            style="color: {selectedRarity.color}; border-color: {selectedRarity.border}; background: {selectedRarity.bg};"
+                        >
+                            {$t(selectedRarity.i18nKey)}
+                        </span>
+                        {#if selectedOrnament.updatedAt}
+                            <span class="orn-pop-date">{formatDate(selectedOrnament.updatedAt)}</span>
+                        {/if}
+                    </div>
+                </div>
+            </div>
+
+            <div class="pop-wish-box">
+                {#if selectedOrnament.wish}
+                    <p class="pop-wish">{selectedOrnament.wish}</p>
+                {:else}
+                    <p class="pop-wish empty">{$t('newyear_tree.no_wish')}</p>
+                {/if}
+            </div>
+
+            <div class="pop-actions">
+                <a href="/u/{selectedOrnament.uid}" class="pop-px-btn primary">
+                    {$t('newyear_tree.btn_open_profile')}
+                </a>
+                {#if selectedOrnament.uid === myUid}
+                    <button type="button" class="pop-px-btn" on:click={() => dispatch('editMine')}>
+                        {$t('newyear_tree.btn_edit_short')}
+                    </button>
+                {/if}
+            </div>
+
+            {#if (isLoggedIn && selectedOrnament.uid !== myUid) || selectedOrnament.uid === myUid || isAdmin}
+                <div class="orn-pop-mod">
+                    {#if isLoggedIn && selectedOrnament.uid !== myUid}
+                        <button
+                            type="button"
+                            class="orn-mod-link"
+                            on:click={() => selectedOrnament && dispatch('reportOrnament', selectedOrnament)}
+                        >
+                            {$t('newyear_tree.btn_report')}
+                        </button>
+                    {/if}
+                    {#if selectedOrnament.uid === myUid || isAdmin}
+                        <button
+                            type="button"
+                            class="orn-mod-link danger"
+                            on:click={() => selectedOrnament && dispatch('removeOrnament', selectedOrnament)}
+                        >
+                            {$t('newyear_tree.btn_remove')}
+                        </button>
+                    {/if}
+                </div>
+            {/if}
+        </div>
+    </div>
+{/if}
+
 <style>
     .unified-viewport {
         position: relative;
@@ -573,6 +713,7 @@
         height: 100%;
         image-rendering: pixelated;
         image-rendering: crisp-edges;
+        touch-action: manipulation;
     }
 
     .hitboxes-layer {
@@ -590,6 +731,17 @@
         cursor: pointer;
         pointer-events: auto;
         outline: none;
+        touch-action: manipulation;
+    }
+    .orn-hitbox.is-selected {
+        z-index: 4;
+    }
+
+    @media (max-width: 780px) {
+        .orn-hitbox {
+            min-width: 36px;
+            min-height: 36px;
+        }
     }
 
     .hitboxes-layer.placing .orn-hitbox {
@@ -611,6 +763,15 @@
         font-size: 14px;
         line-height: 1.15;
         pointer-events: none;
+    }
+
+    @media (max-width: 780px) {
+        .orn-tag {
+            font-size: 11px;
+            padding: 0 4px;
+            border-width: 1px;
+            box-shadow: 0 1px 0 #040811;
+        }
     }
 
     .orn-tag.selected {
@@ -650,19 +811,30 @@
         right: calc(100% - var(--px) + 3.5%);
     }
 
-    @media (max-width: 780px) {
-        .orn-popup,
-        .orn-popup.side-left,
-        .orn-popup.side-right {
-            position: fixed;
-            top: auto;
-            bottom: 1rem;
-            left: 1rem;
-            right: 1rem;
-            width: auto;
-            transform: none;
-            z-index: 60;
-        }
+    .orn-mobile-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        background: rgba(3, 7, 16, 0.64);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 12px 12px max(16px, env(safe-area-inset-bottom));
+        box-sizing: border-box;
+    }
+
+    .orn-popup.mobile-sheet {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        transform: none;
+        width: min(440px, 100%);
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        z-index: 1;
+        box-sizing: border-box;
     }
 
     .corner-pip {

@@ -15,6 +15,7 @@
     import PixelOrnamentIcon from '$lib/newyear/PixelOrnamentIcon.svelte';
     import PixelUiIcon from '$lib/newyear/PixelUiIcon.svelte';
     import PixelMusicPlayer from '$lib/newyear/PixelMusicPlayer.svelte';
+    import { portal } from '$lib/newyear/portal';
     import { playAdventOpen, playOrnamentHang } from '$lib/newyear/pixelSfx';
     import {
         ADVENT_SCHEDULE,
@@ -604,8 +605,8 @@
         </header>
 
         <!-- Нижняя зона действий на площади: главная кнопка «Повесить игрушку» + стилизованный указатель календаря -->
-        {#if !placingMode && !selectedUid}
-            <div class="bottom-actions-stack">
+        {#if !placingMode}
+            <div class="bottom-actions-stack" class:hide-desktop-on-select={Boolean(selectedUid)}>
                 {#if !myOrnament}
                     <div class="hero-cta-row">
                         <button
@@ -752,17 +753,19 @@
     }}
 />
 
-<!-- Выдвижная 16-bit RPG панель участников -->
+<!-- Выдвижная 16-bit RPG панель участников (порталится в body поверх кнопки чата) -->
 {#if drawerOpen}
     <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
     <div
         class="drawer-backdrop"
+        use:portal
         transition:fade={{ duration: 140 }}
         on:click={() => { drawerOpen = false; }}
     ></div>
 
     <aside
         class="participants-drawer"
+        use:portal
         aria-label={$t('newyear_tree.btn_participants')}
         transition:fly={{ x: 360, duration: 180 }}
     >
@@ -853,20 +856,13 @@
         background: #050a18;
     }
 
-    @media (max-width: 680px) {
-        .above-ground-section {
-            height: 580px;
-            min-height: 560px;
-        }
-    }
-
     .canvas-fill {
         position: absolute;
         inset: 0;
         z-index: 1;
     }
 
-    /* Верхний HUD парит прямо в небе, не отнимая высоту у ёлки */
+    /* Верхний HUD парит прямо в небе на десктопе, не отнимая высоту у ёлки */
     .px-hud-top {
         position: relative;
         z-index: 12;
@@ -921,10 +917,10 @@
         font-size: clamp(20px, 2.2vw, 26px);
         line-height: 1;
         letter-spacing: 0.04em;
-        color: #fef08a;
+        color: #fef08a !important;
         text-shadow:
             2px 2px 0 #78350f,
-            3px 3px 0 #050912;
+            3px 3px 0 #050912 !important;
     }
 
     .px-count-chip {
@@ -1266,14 +1262,152 @@
         min-height: 680px;
         overflow: hidden;
         background: #0d1220;
+        scroll-margin-top: 70px;
+    }
+
+    .bottom-actions-stack.hide-desktop-on-select {
+        display: none;
+    }
+
+    /* ── МОБИЛЬНАЯ АДАПТАЦИЯ (<= 760px): три чистых блока без перекрытия ёлки и игрушек ── */
+    @media (max-width: 760px) {
+        .above-ground-section {
+            height: auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+        }
+
+        .px-hud-top {
+            order: 1;
+            padding: 8px 10px 6px;
+            gap: 6px;
+            background: #050a18;
+            border-bottom: 1px solid #0d1a33;
+            pointer-events: auto;
+        }
+
+        .hud-left,
+        .hud-right {
+            gap: 6px;
+        }
+
+        .title-banner {
+            padding: 4px 10px;
+            gap: 6px;
+        }
+
+        .px-title {
+            font-size: 19px;
+        }
+
+        .px-btn {
+            padding: 5px 9px;
+            font-size: 14px;
+            gap: 5px;
+        }
+
+        .canvas-fill {
+            position: relative;
+            inset: auto;
+            order: 2;
+            width: 100%;
+            height: clamp(390px, 56dvh, 510px);
+            z-index: 1;
+        }
+
+        .bottom-actions-stack,
+        .bottom-actions-stack.hide-desktop-on-select {
+            position: relative;
+            left: auto;
+            bottom: auto;
+            transform: none;
+            order: 3;
+            display: flex;
+            width: 100%;
+            max-width: 100%;
+            padding: 12px 12px 16px;
+            box-sizing: border-box;
+            background: linear-gradient(180deg, #49709c 0%, #37577c 100%);
+            border-top: 2px solid #77a2cb;
+            gap: 10px;
+        }
+
+        .hero-hang-btn {
+            width: 100%;
+            max-width: 340px;
+            justify-content: center;
+            padding: 11px 18px;
+            font-size: 19px;
+        }
+
+        .calendar-signpost-btn {
+            font-size: 15px;
+            padding: 7px 14px;
+        }
+
+        .placement-dock {
+            position: relative;
+            left: auto;
+            bottom: auto;
+            transform: none;
+            order: 3;
+            width: 100%;
+            max-width: 100%;
+            border-left: none;
+            border-right: none;
+            box-shadow: inset 0 2px 0 #1e3357;
+            padding: 10px 10px 14px;
+        }
+
+        /* На мобильных слоты игрушек идут одной удобной горизонтальной лентой,
+           чтобы вся ёлка оставалась видимой сверху во время выбора ветки */
+        .skins-strip {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 6px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .skin-slot {
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            aspect-ratio: auto;
+        }
+
+        .dock-row {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .wish-field-wrap {
+            flex: none;
+            width: 100%;
+        }
+
+        .dock-btns {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .dock-btns .px-btn {
+            flex: 1 1 0;
+            justify-content: center;
+            padding: 8px 10px;
+            font-size: 15px;
+        }
     }
 
     /* ── Выдвижная панель участников ── */
     .drawer-backdrop {
         position: fixed;
         inset: 0;
-        background: rgba(3, 7, 16, 0.65);
-        z-index: 65;
+        background: rgba(3, 7, 16, 0.72);
+        z-index: 1200;
     }
 
     .participants-drawer {
@@ -1287,7 +1421,7 @@
         box-shadow:
             inset 2px 0 0 #1e3357,
             -8px 0 0 rgba(4, 8, 17, 0.7);
-        z-index: 70;
+        z-index: 1205;
         display: flex;
         flex-direction: column;
         font-family: 'PixCyrillic', monospace;
